@@ -617,7 +617,7 @@
       <input class="input" id="setWebhook" type="url" inputmode="url" placeholder="https://n8n.your-domain.com/webhook/soban-fda-check">
     </label>
     <div class="wh-status" id="webhookStatus" role="status" aria-live="polite"></div>
-    <p class="note" data-i18n-html="set.note">비워 두면 데모 모드로 동작합니다: 결제 버튼을 누르면 잠금이 즉시 해제됩니다. Stripe 결제 링크의 결제 완료 리다이렉트는 <b>이 페이지 주소 뒤에 ?unlocked=1&amp;plan=49</b> (Pro는 plan=199)를 붙여 설정하세요. 자세한 방법은 DEPLOY.md에 있습니다.</p>
+    <p class="note" data-i18n-html="set.note">기본값으로 실제 Stripe 결제 링크가 연결되어 있습니다. 입력칸을 비워 저장하면 데모 모드로 동작합니다: 결제 버튼을 누르면 잠금이 즉시 해제됩니다. Stripe 결제 링크의 결제 완료 리다이렉트는 <b>이 페이지 주소 뒤에 ?unlocked=1&amp;plan=49</b> (Pro는 plan=199)를 붙여 설정하세요. 자세한 방법은 DEPLOY.md에 있습니다.</p>
     <div class="sheet-actions">
       <button type="button" class="btn btn-key" id="saveSettings" data-i18n="set.save">저장</button>
       <button type="button" class="btn btn-fill" id="testWebhook" data-i18n="set.test">웹훅 테스트 전송</button>
@@ -767,7 +767,7 @@
       'set.stripe49': 'Stripe Payment Link — $49 전체 리포트 (1회)',
       'set.stripe199': 'Stripe Payment Link — $199/월 Soban Pro',
       'set.webhook': 'n8n Webhook URL (DigitalOcean n8n)',
-      'set.note': '비워 두면 데모 모드로 동작합니다: 결제 버튼을 누르면 잠금이 즉시 해제됩니다. Stripe 결제 링크의 결제 완료 리다이렉트는 <b>이 페이지 주소 뒤에 ?unlocked=1&amp;plan=49</b> (Pro는 plan=199)를 붙여 설정하세요. 자세한 방법은 DEPLOY.md에 있습니다.',
+      'set.note': '기본값으로 실제 Stripe 결제 링크가 연결되어 있습니다. 입력칸을 비워 저장하면 데모 모드로 동작합니다: 결제 버튼을 누르면 잠금이 즉시 해제됩니다. Stripe 결제 링크의 결제 완료 리다이렉트는 <b>이 페이지 주소 뒤에 ?unlocked=1&amp;plan=49</b> (Pro는 plan=199)를 붙여 설정하세요. 자세한 방법은 DEPLOY.md에 있습니다.',
       'set.save': '저장',
       'set.test': '웹훅 테스트 전송',
       'set.reset': '데모 결제 상태 초기화 (다시 잠금)',
@@ -1003,7 +1003,7 @@
       'set.stripe49': 'Stripe Payment Link — $49 full report (one-time)',
       'set.stripe199': 'Stripe Payment Link — $199/month Soban Pro',
       'set.webhook': 'n8n Webhook URL (DigitalOcean n8n)',
-      'set.note': 'If left blank, the page runs in demo mode: pressing a plan button unlocks the report immediately. Set the Stripe Payment Link after-payment redirect to <b>this page URL followed by ?unlocked=1&amp;plan=49</b> (plan=199 for Pro). See DEPLOY.md for details.',
+      'set.note': 'Live Stripe Payment Links are connected by default. If you clear the fields and save, the page runs in demo mode: pressing a plan button unlocks the report immediately. Set the Stripe Payment Link after-payment redirect to <b>this page URL followed by ?unlocked=1&amp;plan=49</b> (plan=199 for Pro). See DEPLOY.md for details.',
       'set.save': 'Save',
       'set.test': 'Send test webhook',
       'set.reset': 'Reset demo payment state (lock again)',
@@ -1239,7 +1239,7 @@
       'set.stripe49': 'Stripe Payment Link — $49 全レポート（1回）',
       'set.stripe199': 'Stripe Payment Link — $199/月 Soban Pro',
       'set.webhook': 'n8n Webhook URL (DigitalOcean n8n)',
-      'set.note': '空欄の場合はデモモードで動作します：プランボタンを押すとロックが即座に解除されます。Stripe決済リンクの決済完了後リダイレクトは<b>このページのURLの後ろに ?unlocked=1&amp;plan=49</b>（Proはplan=199）を付けて設定してください。詳しくはDEPLOY.mdに記載しています。',
+      'set.note': '初期値として実際のStripe決済リンクが接続されています。入力欄を空にして保存するとデモモードで動作します：プランボタンを押すとロックが即座に解除されます。Stripe決済リンクの決済完了後リダイレクトは<b>このページのURLの後ろに ?unlocked=1&amp;plan=49</b>（Proはplan=199）を付けて設定してください。詳しくはDEPLOY.mdに記載しています。',
       'set.save': '保存',
       'set.test': 'Webhookテスト送信',
       'set.reset': 'デモ決済状態をリセット（再ロック）',
@@ -1475,7 +1475,7 @@
       'set.stripe49': 'Stripe Payment Link — $49 完整报告（单次）',
       'set.stripe199': 'Stripe Payment Link — $199/月 Soban Pro',
       'set.webhook': 'n8n Webhook URL (DigitalOcean n8n)',
-      'set.note': '留空时以演示模式运行：点击方案按钮会立即解锁。请将Stripe付款链接的付款完成跳转设置为<b>本页面地址后加 ?unlocked=1&amp;plan=49</b>（Pro为plan=199）。详情见DEPLOY.md。',
+      'set.note': '默认已连接真实的Stripe付款链接。清空输入框并保存后将按演示模式运行：点击方案按钮会立即解锁。请将Stripe付款链接的付款完成跳转设置为<b>本页面地址后加 ?unlocked=1&amp;plan=49</b>（Pro为plan=199）。详情见DEPLOY.md。',
       'set.save': '保存',
       'set.test': '发送Webhook测试',
       'set.reset': '重置演示付款状态（重新锁定）',
@@ -3424,12 +3424,17 @@
   /* ============================================================
      State
      ============================================================ */
+  /* Live Stripe Payment Links (Soban FDA Full Report $49 / Soban Pro $199 per month).
+     Used for every visitor who has not saved their own values in Settings. */
+  var DEFAULT_STRIPE49 = 'https://buy.stripe.com/3cIdR94XMbLB58GcXv8IU00';
+  var DEFAULT_STRIPE199 = 'https://buy.stripe.com/9B6dR92PEdTJcB89Lj8IU01';
+
   var state = {
     form: null,
     res: null,
     admin: false,
     unlocked: '',
-    settings: { stripe49:'', stripe199:'', webhook:'' },
+    settings: { stripe49:DEFAULT_STRIPE49, stripe199:DEFAULT_STRIPE199, webhook:'' },
     lead: { email:'', company:'' },
     preset: '',
     dirty: false,
@@ -4665,10 +4670,18 @@
     state.includeExtras = lsGet('soban_nf_extras') === '1';
     var sl = lsGet('soban_lang');
     state.lang = (LANGS.indexOf(sl) !== -1) ? sl : 'ko';
-    try{
-      var s = JSON.parse(lsGet('soban_settings') || '{}');
-      state.settings = { stripe49:s.stripe49 || '', stripe199:s.stripe199 || '', webhook:s.webhook || '' };
-    }catch(e){}
+    var savedSettings = null;
+    try{ savedSettings = JSON.parse(lsGet('soban_settings') || 'null'); }catch(e){ savedSettings = null; }
+    if (savedSettings && typeof savedSettings === 'object'){
+      /* A saved string (even '') is an explicit choice — e.g. clearing the fields switches to demo mode. */
+      state.settings = {
+        stripe49: (typeof savedSettings.stripe49 === 'string') ? savedSettings.stripe49 : DEFAULT_STRIPE49,
+        stripe199: (typeof savedSettings.stripe199 === 'string') ? savedSettings.stripe199 : DEFAULT_STRIPE199,
+        webhook: savedSettings.webhook || ''
+      };
+    } else {
+      state.settings = { stripe49:DEFAULT_STRIPE49, stripe199:DEFAULT_STRIPE199, webhook:'' };
+    }
     try{
       var l = JSON.parse(lsGet('soban_lead') || '{}');
       state.lead = { email:l.email || '', company:l.company || '' };

@@ -16,7 +16,7 @@
    - 상온 떡볶이 → **32점 · 통관 보류 고위험** (FCE/SID · FFR · FSVP 미완료, 나트륨 주의)
    - 조미김 스낵 → **100점 · 통관 양호**
    - 어묵 → **72점 · 보완 필요** (FSVP 미지정, 나트륨 주의)
-4. 무료 화면에서 `$49` / `$199` 버튼을 누르면, Stripe 링크가 비어 있는 동안은 **데모 모드**로 즉시 잠금이 해제됩니다. ⚙️ 설정의 “데모 결제 상태 초기화”로 다시 잠글 수 있습니다.
+4. 무료 화면에서 `$49` / `$199` 버튼을 누르면 **기본값으로 심어 둔 라이브 Stripe Payment Link**가 새 창으로 열립니다. ⚙️ **결제·웹훅 설정**에서 두 입력칸을 비우고 저장하면 **데모 모드**로 동작해 버튼을 누를 때 즉시 잠금이 해제되며, “데모 결제 상태 초기화”로 다시 잠글 수 있습니다.
 
 > Pickle 미니앱은 보안상 외부 네트워크(Stripe 이동, n8n fetch)가 막혀 있습니다. **실제 고객 결제·리드 수집은 아래처럼 이 파일을 정적 사이트로 호스팅한 주소에서 동작합니다.**
 
@@ -68,6 +68,12 @@ npx vercel --prod        # Framework: Other, Build command: 없음, Output: .
    - $49 링크: `https://check.sobanpartners.com/?unlocked=1&plan=49`
    - $199 링크: `https://check.sobanpartners.com/?unlocked=1&plan=199`
 4. 이 페이지의 ⚙️ **결제·웹훅 설정**에 두 Payment Link 주소를 붙여넣고 **저장**.
+
+> **기본값으로 심어진 라이브 Payment Link (2026-12-20):**
+> - $49 단건 (`Soban FDA Full Report`): `https://buy.stripe.com/3cIdR94XMbLB58GcXv8IU00`
+> - $199/월 (`Soban Pro`): `https://buy.stripe.com/9B6dR92PEdTJcB89Lj8IU01`
+>
+> 방문자의 브라우저에 `soban_settings`가 저장돼 있지 않으면 이 두 링크가 자동으로 쓰입니다. 링크를 바꾸려면 ⚙️ **결제·웹훅 설정**에서 새 주소를 넣고 **저장**하세요. 입력칸을 비워 저장하면 그 브라우저에서는 데모 모드로 전환됩니다.
 
 이제부터 고객이 `$49 전체 리포트` 버튼을 누르면 Stripe 결제 페이지가 새 창으로 열리고, 결제 완료 후 리다이렉트 주소(`?unlocked=1`)로 돌아와 전체 리포트가 열립니다. 동시에 결제 클릭 시 리드 정보(이메일·회사명 + 점검 요약)가 n8n으로 POST됩니다.
 
@@ -130,7 +136,7 @@ npx vercel --prod        # Framework: Other, Build command: 없음, Output: .
 
 | 키 | 내용 |
 |---|---|
-| `soban_settings` | `{ "stripe49": "...", "stripe199": "...", "webhook": "..." }` |
+| `soban_settings` | `{ "stripe49": "...", "stripe199": "...", "webhook": "..." }` — 저장 전에는 위 라이브 Stripe 링크가 기본값으로 사용됨. 저장된 값이 빈 문자열이면 데모 모드 |
 | `soban_admin` | 판매자 미리보기 켜짐(`"1"`) / 꺼짐(`"0"`) |
 | `soban_unlocked` | 데모 결제로 잠금 해제된 플랜 (`"49"` 또는 `"199"`) |
 | `soban_lead` | `{ "email": "...", "company": "..." }` |
