@@ -3,7 +3,8 @@
 **소반 파트너스 (Soban Partners) · Soban FDA Label & FSVP Pre-Check** — 한국 식품 제조·수출사가 미국 수출 전에 라벨·성분·FSVP/FCE 준비 상태를 1분 만에 점검하는 B2B SaaS 페이지입니다.
 
 - 파일: `mini-apps/soban-fda-check/index.html` — **단일 HTML 파일**입니다. 서버·빌드·외부 라이브러리가 필요 없습니다. 파일 하나만 정적 호스팅에 올리면 바로 판매용 페이지가 됩니다.
-- **v2 사이트 구성 (2026-12-20):** `index.html`(프리미엄 B2B 랜딩 + FDA 라벨 점검기 `#checker` + 요금제 `#plans` + 이용 신청 `#join`), `tariff.html`(관세·수입원가 계산기), `qna.html`(Q&A·규정 원문 링크), `terms.html`(이용약관·환불정책·면책). 네 파일 모두 4개국어(KO·EN·JA·ZH)를 지원하며 `soban_lang` 설정을 공유합니다. 모든 페이지가 단일 HTML(인라인 CSS·JS)이라 그대로 정적 호스팅에 올리면 됩니다.
+- **v2 사이트 구성 (2026-12-20):** `index.html`(프리미엄 B2B 랜딩 + FDA 라벨 점검기 `#checker` + 요금제 `#plans` + 이용 신청 `#join`), `tariff.html`(관세·수입원가 계산기), `qna.html`(Q&A·규정 원문 링크), `terms.html`(이용약관·환불정책·면책), `library.html`(자료실 — 무료 체크리스트 `D5` + 유료 자료 14종, `$199 Pro` 구독 시 전체 잠금 해제). 다섯 페이지 모두 4개국어(KO·EN·JA·ZH)를 지원하며 `soban_lang` 설정을 공유합니다. 모든 페이지가 단일 HTML(인라인 CSS·JS)이라 그대로 정적 호스팅에 올리면 됩니다.
+- **자료실(`library.html`)과 에셋:** 유료·무료 파일과 미리보기 이미지는 `soban-fda-check-deploy/library-assets/`(`downloads/` 4개, `files/` 56개, `preview/` 228개, 약 60MB)에 있습니다. `mini-apps/soban-fda-check/`에는 HTML만 두고, 배포 전 `scratch/soban_v2/build_all.py` → `scratch/soban_v2/sync_site.py`로 HTML 동기화와 에셋 복사를 함께 실행합니다. `library.html`은 `?unlocked=1&plan=199`(Stripe Pro 결제 복귀)에서 `soban_unlocked=199`·`soban_pro_unlocked=1`을 저장해 유료 14종의 4개국어 다운로드 버튼을 열고, `$49` 단건만 결제된 브라우저에는 `$199 Pro 구독하고 전체 무료 받기` 버튼을 보여 줍니다. `?soban_owner=1`(또는 Pickle 미니앱)에서는 소유자 전용 막대에서 Pro 잠금 상태를 전환해 테스트할 수 있습니다(일반 방문자에게는 숨김).
 - 결제 리다이렉트 호환: Stripe Payment Link 2건의 완료 리다이렉트(`?unlocked=1&plan=49` / `plan=199`)는 기존처럼 `index.html`에서 잠금을 즉시 해제하고 `#checker` 결과 영역으로 스크롤합니다.
 - 문의/신청 폼(`#join`): ⚙️ 설정의 n8n Webhook이 저장돼 있으면 `join_request` JSON을 POST하고, 없으면 입력 내용을 담은 `mailto:info@sobanpartners.com` 링크를 만들어 엽니다.
 - 테스트: `tests/soban-fda-check/`의 5개 Playwright 스크립트(`test_stripe_defaults.py`, `test_i18n.py`, `test_pdf_download.py`, `test_nutrition_label.py`, `test_site_pages.py`).
@@ -144,6 +145,7 @@ npx vercel --prod        # Framework: Other, Build command: 없음, Output: .
 | `soban_settings` | `{ "stripe49": "...", "stripe199": "...", "webhook": "..." }` — 저장 전에는 위 라이브 Stripe 링크가 기본값으로 사용됨. 저장된 값이 빈 문자열이면 데모 모드 |
 | `soban_admin` | 판매자 미리보기 켜짐(`"1"`) / 꺼짐(`"0"`) |
 | `soban_unlocked` | 데모 결제로 잠금 해제된 플랜 (`"49"` 또는 `"199"`) |
+| `soban_pro_unlocked` | 자료실 Pro 잠금 해제 표시 (`"1"`) — `?unlocked=1&plan=199` 복귀 시 `soban_unlocked=199`와 함께 저장 |
 | `soban_lead` | `{ "email": "...", "company": "..." }` |
 | `soban_form` | 마지막으로 입력/점검한 제품 정보 |
 | `soban_lang` | 선택한 언어 (`ko` / `en` / `ja` / `zh`, 기본값 `ko`) |

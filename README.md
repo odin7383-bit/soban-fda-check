@@ -7,6 +7,8 @@
 - `tariff.html` — 관세·수입원가(Landed Cost) 계산기 (떡볶이·김치·조미김·어묵·소스류 HTS/MFN 예시, MPF·HMF 반영)
 - `qna.html` — Q&A 12문항 + eCFR·FDA·USDA·주(州) 규제 원문 링크 30여 건
 - `terms.html` — 이용약관·환불정책·면책조항
+- `library.html` — 자료실(무료 체크리스트 `D5` + 유료 자료 14종, 미리보기 모달, `$199 Pro` 구독 시 전체 무료 잠금 해제)
+- `library-assets/` — 자료실 파일(`downloads/`·`files/`·`preview/`) — GitHub Pages에서 `library.html`이 상대 경로로 내려받습니다.
 - 모든 페이지가 단일 HTML(인라인 CSS·JS)로 동작하며 4개국어(KO·EN·JA·ZH)를 지원합니다.
 - 라이브 Stripe Payment Link: $49 단건 → `?unlocked=1&plan=49`, $199/월 PROFESSIONAL → `?unlocked=1&plan=199` 로 돌아와 잠금을 즉시 해제합니다.
 - 배포·Stripe·n8n 웹훅 설정 방법은 [DEPLOY.md](DEPLOY.md)를 참고하세요.

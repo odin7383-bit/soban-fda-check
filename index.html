@@ -505,6 +505,8 @@
   .plan li{position:relative; padding-left:18px; font-size:13.5px; line-height:1.5}
   .plan li::before{content:""; position:absolute; left:2px; top:7px; width:6px; height:6px; border-radius:50%; background:var(--brass)}
   .plan .cta{width:100%; margin-top:auto; min-height:50px; font-size:14.5px; padding:0 16px}
+  .plan-lib{align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:36px; font-size:13.5px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+  .plan.featured .plan-lib{color:inherit; opacity:.92}
   .plan:not(.featured) .cta-light{background:var(--fill); color:var(--text)}
   .plan.featured .cta-light{background:var(--card); color:var(--text)}
   .plans-note{font-size:12.5px; line-height:1.7; color:var(--quiet); margin-top:20px; max-width:860px}
@@ -565,6 +567,7 @@
         <a href="#plans" data-i18n="nav.plans">이용 방법</a>
         <a href="#join" data-i18n="nav.quote">정밀 검토 문의</a>
         <a href="qna.html" data-i18n="nav.qna">Q&amp;A</a>
+        <a href="library.html" data-i18n="nav.library">자료실</a>
       </nav>
       <div class="top-actions">
         <div class="lang-wrap">
@@ -603,6 +606,7 @@
           <span data-i18n="hero.meta1">21 CFR · FD&amp;C Act · eCFR 원문 링크</span>
           <span data-i18n="hero.meta2">한국어 · English · 中文 · 日本語</span>
           <span data-i18n="hero.meta3">모든 판정에 근거 조항 표시</span>
+          <span data-i18n="hero.meta4">자료실 14종 · $199 Pro 포함</span>
         </div>
       </div>
 
@@ -980,11 +984,13 @@
           <p class="plan-desc" data-i18n="plan2.desc">여러 제품을 계속 점검하고, AI 레이블 판독과 직접 검수까지 받습니다.</p>
           <ul>
             <li data-i18n="plan2.c1">무제한 제품 점검 · 전체 리포트</li>
+            <li data-i18n="plan2.c6">자료실 14종(정가 합계 $437 상당) 전체 무료 포함</li>
             <li data-i18n="plan2.c2">AI 레이블 이미지 판독 + 직접 검수</li>
             <li data-i18n="plan2.c3">관세·수입원가 계산기 포함</li>
             <li data-i18n="plan2.c4">매주 원문으로 확인한 최신 규정 반영</li>
             <li data-i18n="plan2.c5">한·영 리포트 내려받기</li>
           </ul>
+          <a class="plan-lib" href="library.html" data-i18n="plan2.lib">자료실 미리보기 →</a>
           <a class="cta cta-light" href="https://buy.stripe.com/9B6dR92PEdTJcB89Lj8IU01" target="_blank" rel="noopener noreferrer" data-i18n="plan2.cta">PROFESSIONAL 시작하기</a>
         </article>
 
@@ -1165,6 +1171,7 @@
       "nav.plans": "이용 방법",
       "nav.quote": "정밀 검토 문의",
       "nav.qna": "Q&A",
+      "nav.library": "자료실",
       "nav.homeAria": "소반 파트너스 홈",
       "hero.badge": "FDA · USDA 레이블 & 수입규정 검토",
       "hero.title": "레이블부터 퍼밋까지, <em>근거와 함께</em> 한 번에 검토",
@@ -1174,6 +1181,7 @@
       "hero.meta1": "21 CFR · FD&C Act · eCFR 원문 링크",
       "hero.meta2": "한국어 · English · 中文 · 日本語",
       "hero.meta3": "모든 판정에 근거 조항 표시",
+      "hero.meta4": "자료실 14종 · $199 Pro 포함",
       "facts.aria": "Compliance Facts 샘플 카드",
       "facts.sub": "예시 화면 · 냉동 크루아상 생지 (샘플)",
       "facts.stamp": "샘플",
@@ -1240,7 +1248,9 @@
       "plan2.c3": "관세·수입원가 계산기 포함",
       "plan2.c4": "매주 원문으로 확인한 최신 규정 반영",
       "plan2.c5": "한·영 리포트 내려받기",
+      "plan2.c6": "자료실 14종(정가 합계 $437 상당) 전체 무료 포함",
       "plan2.cta": "PROFESSIONAL 시작하기",
+      "plan2.lib": "자료실 미리보기 →",
       "plan3.name": "정밀 검토",
       "plan3.tag": "EXPERT REVIEW",
       "plan3.price": "건별 견적",
@@ -1532,6 +1542,7 @@
       "nav.plans": "Plans",
       "nav.quote": "Request quote",
       "nav.qna": "Q&A",
+      "nav.library": "Library",
       "nav.homeAria": "Soban Partners home",
       "hero.badge": "FDA · USDA label & import compliance review",
       "hero.title": "From label to permit, reviewed <em>with the evidence</em>",
@@ -1541,6 +1552,7 @@
       "hero.meta1": "21 CFR · FD&C Act · eCFR source links",
       "hero.meta2": "4 languages: EN · KO · JA · ZH",
       "hero.meta3": "A legal basis on every finding",
+      "hero.meta4": "14 library resources · included with $199 Pro",
       "facts.aria": "Compliance Facts sample card",
       "facts.sub": "Sample screen · frozen croissant dough",
       "facts.stamp": "Sample",
@@ -1607,7 +1619,9 @@
       "plan2.c3": "Duty & landed cost calculator included",
       "plan2.c4": "Rules re-verified weekly against the source",
       "plan2.c5": "Korean/English report downloads",
+      "plan2.c6": "All 14 library resources (list price total $437) included free",
       "plan2.cta": "Start PROFESSIONAL",
+      "plan2.lib": "Preview the library →",
       "plan3.name": "Expert review",
       "plan3.tag": "EXPERT REVIEW",
       "plan3.price": "Per quote",
@@ -1899,6 +1913,7 @@
       "nav.plans": "利用方法",
       "nav.quote": "個別見積",
       "nav.qna": "Q&A",
+      "nav.library": "資料室",
       "nav.homeAria": "Soban Partners ホーム",
       "hero.badge": "FDA · USDA ラベル・輸入規制レビュー",
       "hero.title": "ラベルから許可まで、<em>根拠付き</em>でまとめて審査",
@@ -1908,6 +1923,7 @@
       "hero.meta1": "21 CFR · FD&C Act · eCFR 原典リンク",
       "hero.meta2": "4言語対応: JA · EN · KO · ZH",
       "hero.meta3": "すべての指摘に根拠条項を表示",
+      "hero.meta4": "資料室14種 · $199 Pro に含む",
       "facts.aria": "Compliance Facts サンプルカード",
       "facts.sub": "サンプル画面 · 冷凍クロワッサン生地",
       "facts.stamp": "サンプル",
@@ -1974,7 +1990,9 @@
       "plan2.c3": "関税・着地原価計算付き",
       "plan2.c4": "毎週原典で確認した最新規制を反映",
       "plan2.c5": "韓国語・英語レポートのダウンロード",
+      "plan2.c6": "資料室14種（定価合計$437相当）をすべて無料で利用",
       "plan2.cta": "PROFESSIONALを始める",
+      "plan2.lib": "資料室のプレビュー →",
       "plan3.name": "専門家レビュー",
       "plan3.tag": "EXPERT REVIEW",
       "plan3.price": "個別見積",
@@ -2266,6 +2284,7 @@
       "nav.plans": "使用方案",
       "nav.quote": "专家报价",
       "nav.qna": "Q&A",
+      "nav.library": "资料库",
       "nav.homeAria": "Soban Partners 首页",
       "hero.badge": "FDA · USDA 标签与进口法规审核",
       "hero.title": "从标签到许可，<em>附依据</em>一次审核",
@@ -2275,6 +2294,7 @@
       "hero.meta1": "21 CFR · FD&C Act · eCFR 原文链接",
       "hero.meta2": "支持4种语言: ZH · EN · KO · JA",
       "hero.meta3": "每项结果都注明依据条款",
+      "hero.meta4": "资料库14种 · 含于 $199 Pro",
       "facts.aria": "Compliance Facts 示例卡片",
       "facts.sub": "示例画面 · 冷冻可颂面团",
       "facts.stamp": "示例",
@@ -2341,7 +2361,9 @@
       "plan2.c3": "含关税·到岸成本计算器",
       "plan2.c4": "每周对照原文核实的最新法规",
       "plan2.c5": "韩文·英文报告下载",
+      "plan2.c6": "资料库14种（标价合计约$437）全部免费",
       "plan2.cta": "开始 PROFESSIONAL",
+      "plan2.lib": "预览资料库 →",
       "plan3.name": "专家审核",
       "plan3.tag": "EXPERT REVIEW",
       "plan3.price": "另行报价",
@@ -5730,10 +5752,11 @@
       var q = new URLSearchParams(location.search);
       /* ?admin=1 is honored only for the owner; public visitors cannot unlock with it. */
       if (OWNER_MODE && q.get('admin') === '1') lsSet('soban_admin', '1');
-      if (q.get('demo') === '1'){ lsRemove('soban_admin'); lsRemove('soban_unlocked'); }
+      if (q.get('demo') === '1'){ lsRemove('soban_admin'); lsRemove('soban_unlocked'); lsRemove('soban_pro_unlocked'); }
       if (q.get('unlocked') === '1' || q.get('paid') === '1'){
         var plan = q.get('plan') === '199' ? '199' : '49';
         lsSet('soban_unlocked', plan);
+        if (plan === '199') lsSet('soban_pro_unlocked', '1'); else lsRemove('soban_pro_unlocked');
       }
       if (q.get('unlocked') === '1' || q.get('paid') === '1') state.returnFromCheckout = true;
       var ql = String(q.get('lang') || '').toLowerCase();
@@ -5856,6 +5879,7 @@
     el('testWebhook').addEventListener('click', testWebhook);
     el('resetUnlock').addEventListener('click', function(){
       lsRemove('soban_unlocked');
+      lsRemove('soban_pro_unlocked');
       state.unlocked = '';
       renderResult();
       showToast(T('toast.resetUnlock'));
