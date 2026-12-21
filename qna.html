@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1012" media="(prefers-color-scheme: dark)">
+<meta name="description" content="소반 파트너스 Q&A와 주요 규정 근거 — 21 CFR, FDA, USDA, 연방관보, 주(州) 규제 원문 링크.">
+<title>Q&amp;A 및 규정 근거 — Soban Partners</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314261F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFFDF8' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ground:#F4F1EA; --card:#FFFDF8; --fill:#ECE7DB; --fill-2:#E0D9C9;
+    --text:#14171A; --quiet:#595E66; --faint:#8A8E95;
+    --key:#14261F; --on-key:#FFFDF8;
+    --line:#DCD4C2; --line-2:#C9BFA8;
+    --accent:#1C4A39; --brass:#9A7636;
+    --red:#9B2A1B; --red-bg:#F7E5DF;
+    --amber:#7A4A05; --amber-bg:#F6E9CF;
+    --green:#16603B; --green-bg:#E0EFE6;
+    --info:#3B4654; --info-bg:#E9ECEF;
+    --topbar-bg:rgba(244,241,234,.88);
+    --serif:"Hahmlet","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,"Times New Roman",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgb(20 23 26 / .04), 0 18px 48px -20px rgb(20 23 26 / .22);
+    --r:22px; --rs:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0E1012; --card:#16191C; --fill:rgb(255 255 255 / .06); --fill-2:rgb(255 255 255 / .11);
+      --text:#F2EEE3; --quiet:#B0ACA2; --faint:#7F7C74;
+      --key:#EFE9DC; --on-key:#11140F;
+      --line:rgb(255 255 255 / .12); --line-2:rgb(255 255 255 / .2);
+      --accent:#8FC9AE; --brass:#D3AE6C;
+      --red:#FF9E94; --red-bg:rgb(255 99 88 / .16);
+      --amber:#F3C46B; --amber-bg:rgb(243 180 70 / .15);
+      --green:#74D79F; --green-bg:rgb(70 200 130 / .15);
+      --info:#C3C8D1; --info-bg:rgb(255 255 255 / .08);
+      --topbar-bg:rgba(14,16,18,.88);
+      --shadow:0 1px 2px rgb(0 0 0 / .3), 0 24px 60px -24px rgb(0 0 0 / .7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--ground); color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent}
+  html[lang="ja"] body, html[lang="zh"] body{word-break:normal}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+  a{color:inherit}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; text-align:inherit}
+  input,select,textarea{font:inherit; color:inherit}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--key); outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important; scroll-behavior:auto!important} }
+
+  /* ── top bar ─────────────────────────────── */
+  .topbar{position:sticky; top:0; z-index:60; padding-top:env(safe-area-inset-top); background:var(--topbar-bg); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); border-bottom:1px solid transparent; transition:border-color .2s}
+  .topbar.scrolled{border-bottom-color:var(--line)}
+  .topbar-in{max-width:1200px; margin:0 auto; padding:11px 22px; display:flex; align-items:center; gap:18px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); flex:0 0 auto; min-height:44px}
+  .logo-mark{width:34px; height:34px; border-radius:9px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-family:var(--serif); font-weight:700; font-size:13px; letter-spacing:.04em; flex:0 0 auto}
+  .brand-name{font-size:12.5px; font-weight:700; letter-spacing:.12em; white-space:nowrap}
+  .nav{display:flex; align-items:center; gap:2px; margin-left:auto; min-width:0}
+  .nav a{display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--quiet); text-decoration:none; white-space:nowrap; transition:background .15s, color .15s}
+  .nav a:hover{color:var(--text); background:var(--fill)}
+  .nav a[aria-current="page"]{color:var(--text); background:var(--fill)}
+  .top-actions{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+  .lang-wrap{position:relative; flex:0 0 auto}
+  .lang-wrap > svg{position:absolute; right:9px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--quiet)}
+  .lang-select{appearance:none; -webkit-appearance:none; min-height:44px; padding:0 28px 0 11px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; line-height:1.2}
+  @media (max-width:1020px){
+    .topbar-in{flex-wrap:wrap; padding:8px 14px 0; row-gap:2px; gap:8px}
+    .logo{order:1}
+    .top-actions{order:2; margin-left:auto}
+    .nav{order:3; flex:0 0 100%; max-width:100%; overflow-x:auto; margin-left:0; padding:0 0 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{min-height:38px; padding:0 11px; font-size:13px}
+  }
+  @media (max-width:640px){
+    .brand-name{font-size:11px; letter-spacing:.08em}
+    .lang-select{padding:0 24px 0 9px; font-size:12.5px}
+  }
+
+  /* ── frame ───────────────────────────────── */
+  .wrap{max-width:1200px; margin:0 auto; padding:0 22px}
+  @media (max-width:640px){ .wrap{padding:0 14px} }
+  .page-head{padding:64px 0 34px; border-bottom:1px solid var(--line); margin-bottom:36px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brass)}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--brass)}
+  .page-head h1{font-family:var(--serif); font-weight:700; font-size:clamp(30px,4vw,48px); line-height:1.18; letter-spacing:-.025em; margin:16px 0 0; text-wrap:balance}
+  .page-head .lead{font-size:16px; line-height:1.75; color:var(--quiet); margin:16px 0 0; max-width:720px}
+  .updated{font-size:12.5px; color:var(--faint); margin-top:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px}
+  @media (max-width:640px){ .card{padding:18px} }
+  .sec{padding:56px 0 0}
+  .sec h2{font-family:var(--serif); font-weight:700; font-size:clamp(23px,2.6vw,32px); line-height:1.28; letter-spacing:-.02em; margin:12px 0 0; text-wrap:balance}
+  .sec > p.lead{font-size:15px; line-height:1.75; color:var(--quiet); margin:12px 0 0; max-width:700px}
+  .sec-body{margin-top:26px}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 20px; border-radius:999px; font-size:14.5px; font-weight:700; text-decoration:none; transition:transform .12s, background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-key{background:var(--key); color:var(--on-key)}
+  .btn-fill{background:var(--fill); color:var(--text)}
+  .btn-sm{min-height:40px; padding:0 14px; font-size:13px}
+
+  /* ── FAQ accordion ───────────────────────── */
+  .qa-list{display:flex; flex-direction:column; border-top:1px solid var(--line-2)}
+  details.qa{border-bottom:1px solid var(--line)}
+  details.qa > summary{list-style:none; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; min-height:58px; padding:18px 4px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.015em; line-height:1.45}
+  details.qa > summary::-webkit-details-marker{display:none}
+  details.qa > summary .q-mark{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--brass); letter-spacing:.06em; flex:0 0 auto; padding-top:5px; min-width:30px}
+  details.qa > summary .q-text{flex:1 1 auto; min-width:0}
+  details.qa > summary .chev{flex:0 0 auto; color:var(--quiet); transition:transform .15s ease-out; margin-top:3px}
+  details.qa[open] > summary .chev{transform:rotate(180deg)}
+  details.qa .qa-a{padding:0 4px 20px 46px; font-size:14.5px; line-height:1.8; color:var(--quiet)}
+  details.qa .qa-a b{color:var(--text); font-weight:700}
+  @media (max-width:640px){ details.qa .qa-a{padding-left:4px} }
+
+  /* ── source list ─────────────────────────── */
+  .src-group{margin-top:26px}
+  .src-group:first-child{margin-top:0}
+  .src-group h3{font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--brass); margin:0 0 10px}
+  .src-list{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+  .src{display:grid; grid-template-columns:minmax(0,190px) minmax(0,1fr) auto; gap:6px 18px; align-items:baseline; padding:14px 2px; border-bottom:1px solid var(--line); text-decoration:none; transition:background .12s}
+  .src:hover{background:var(--fill)}
+  .src .code{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--text); letter-spacing:-.01em}
+  .src .name{font-size:14px; font-weight:700; letter-spacing:-.01em; line-height:1.45}
+  .src .name small{display:block; font-size:12.5px; font-weight:500; color:var(--quiet); margin-top:2px; line-height:1.5}
+  .src .go{font-size:12px; font-weight:700; color:var(--accent); white-space:nowrap}
+  @media (max-width:760px){
+    .src{grid-template-columns:minmax(0,1fr) auto; gap:2px 12px}
+    .src .code{grid-column:1 / -1}
+    .src .go{grid-column:2; grid-row:2 / span 2; align-self:center}
+  }
+
+  /* ── terms / prose ───────────────────────── */
+  .prose{max-width:840px}
+  .prose section{padding:26px 0; border-bottom:1px solid var(--line)}
+  .prose section:last-child{border-bottom:0}
+  .prose h2{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.015em; line-height:1.35; margin:0 0 10px}
+  .prose h2 .num{font-family:var(--mono); font-size:12px; color:var(--brass); margin-right:10px; letter-spacing:.04em}
+  .prose p{font-size:14.5px; line-height:1.85; color:var(--quiet)}
+  .prose p + p{margin-top:10px}
+  .prose ul{margin:10px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.75; color:var(--quiet)}
+  .prose strong{color:var(--text); font-weight:700}
+  .prose a{color:var(--accent); text-underline-offset:3px}
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+  .toc a{display:inline-flex; align-items:center; min-height:38px; padding:0 13px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; font-weight:600; color:var(--quiet); text-decoration:none}
+  .toc a:hover{color:var(--text); background:var(--fill)}
+
+  /* ── tariff calculator ───────────────────── */
+  .presets{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+  .preset{display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:52px; padding:8px 14px; border-radius:14px; background:var(--card); border:1px solid var(--line); text-align:left; transition:border-color .15s, background .15s, transform .1s}
+  .preset:active{transform:scale(.98)}
+  .preset b{font-size:13.5px; font-weight:700; letter-spacing:-.01em}
+  .preset small{font-family:var(--mono); font-size:11px; color:var(--quiet)}
+  .preset[aria-pressed="true"]{background:var(--key); color:var(--on-key); border-color:var(--key)}
+  .preset[aria-pressed="true"] small{color:inherit; opacity:.75}
+  .calc{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:20px; align-items:start}
+  @media (max-width:980px){ .calc{grid-template-columns:minmax(0,1fr)} }
+  .calc-form{display:flex; flex-direction:column; gap:20px; min-width:0}
+  .calc-block{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; display:flex; flex-direction:column; gap:14px}
+  .calc-block h2{font-size:15px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  .calc-block h2 .n{font-family:var(--mono); font-size:11px; color:var(--brass); font-weight:700}
+  .grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:600px){ .grid2,.grid3{grid-template-columns:minmax(0,1fr)} }
+  .field{display:block; min-width:0}
+  .label{display:block; font-size:12.5px; font-weight:600; color:var(--quiet); margin:0 0 6px}
+  .hint{font-size:12px; color:var(--faint); line-height:1.55; margin-top:6px}
+  .input,.select,.textarea{width:100%; background:var(--fill); border:1px solid transparent; border-radius:var(--rs); color:var(--text); font-size:15px; padding:0 12px; min-height:46px; appearance:none; -webkit-appearance:none; transition:box-shadow .12s, border-color .12s}
+  .input:focus,.select:focus,.textarea:focus{outline:none; border-color:var(--key)}
+  .input::placeholder,.textarea::placeholder{color:var(--faint)}
+  .textarea{padding:11px 12px; min-height:96px; line-height:1.6; resize:vertical; display:block}
+  .select-wrap{position:relative}
+  .select-wrap > svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--quiet)}
+  .select{padding-right:36px; cursor:pointer}
+  .unit-input{display:flex; align-items:stretch}
+  .unit-input .input{border-radius:var(--rs) 0 0 var(--rs)}
+  .unit-input .addon{display:flex; align-items:center; padding:0 12px; min-height:46px; background:var(--fill-2); border-radius:0 var(--rs) var(--rs) 0; font-size:12.5px; font-weight:700; color:var(--quiet); white-space:nowrap}
+  .seg{display:flex; gap:4px; padding:4px; background:var(--fill); border-radius:var(--rs); min-height:50px}
+  .seg button{flex:1 1 0; min-width:0; min-height:42px; border-radius:9px; font-size:13.5px; font-weight:600; color:var(--quiet); padding:0 6px; line-height:1.2; transition:background .15s, color .15s; display:flex; align-items:center; justify-content:center; text-align:center}
+  .seg button[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+  .preset-note{font-size:12.5px; line-height:1.6; color:var(--quiet); background:var(--fill); border-radius:var(--rs); padding:10px 12px}
+  .preset-note b{color:var(--text); font-weight:700}
+  .calc-result{min-width:0}
+  @media (min-width:981px){ .calc-result{position:sticky; top:84px} }
+  .result-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:18px}
+  .result-card .rc-label{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brass)}
+  .big{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .big .num{font-family:var(--serif); font-size:clamp(36px,4.4vw,52px); font-weight:700; letter-spacing:-.02em; line-height:1.05}
+  .big .per{font-size:13px; color:var(--quiet); font-weight:600}
+  .big-sub{font-size:14px; color:var(--quiet); margin-top:-8px}
+  .rec-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .rec{border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:4px}
+  .rec .k{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--quiet)}
+  .rec .v{font-family:var(--serif); font-size:24px; font-weight:700; letter-spacing:-.015em; line-height:1.15}
+  .rec .s{font-size:12px; color:var(--quiet)}
+  .breakdown{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+  .brow{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px}
+  .brow .k{color:var(--quiet)}
+  .brow .k small{display:block; font-size:11.5px; color:var(--faint)}
+  .brow .v{font-weight:700; white-space:nowrap}
+  .brow.total .k{color:var(--text); font-weight:700}
+  .brow.total .v{font-size:16px}
+  .brow.sub{background:transparent; font-weight:600}
+  .calc-note{font-size:12px; line-height:1.65; color:var(--quiet)}
+  .calc-note a{color:var(--accent); text-underline-offset:3px}
+
+  /* ── footer ──────────────────────────────── */
+  .foot{margin-top:72px; border-top:1px solid var(--line)}
+  .foot-in{max-width:1200px; margin:0 auto; padding:30px 22px calc(34px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:16px}
+  @media (max-width:640px){ .foot-in{padding-left:14px; padding-right:14px} }
+  .foot-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .foot-brand{display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.12em}
+  .foot-links{display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--quiet)}
+  .foot-links a{text-decoration:none; color:var(--quiet)}
+  .foot-links a:hover{color:var(--text); text-decoration:underline; text-underline-offset:3px}
+  .foot-disc{font-size:12.5px; line-height:1.7; color:var(--faint); max-width:820px}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="index.html" data-i18n-aria="nav.homeAria" aria-label="Soban Partners home">
+      <span class="logo-mark" aria-hidden="true">SP</span>
+      <span class="brand-name" data-i18n="brandName">SOBAN PARTNERS</span>
+    </a>
+    <nav class="nav" data-i18n-aria="nav.aria" aria-label="Main menu">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="index.html#checker" data-i18n="nav.checker">Label Check</a>
+      <a href="tariff.html" data-i18n="nav.tariff">Duty Calculator</a>
+      <a href="index.html#plans" data-i18n="nav.plans">Plans</a>
+      <a href="qna.html" aria-current="page" data-i18n="nav.qna">Q&amp;A</a>
+    </nav>
+    <div class="top-actions">
+      <div class="lang-wrap">
+        <select class="lang-select" id="langSelect" data-i18n-aria="langAria" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow" data-i18n="q.head.eyebrow">Q&amp;A · 규정 근거</span>
+    <h1 data-i18n="q.head.title">자주 묻는 질문과 원문으로 확인하는 규정 출처</h1>
+    <p class="lead" data-i18n="q.head.lead">앱 사용, 결제·환불, 규제 판단의 근거에 대해 자주 묻는 질문을 모았습니다. 아래 ‘주요 규정 근거’에서 eCFR·FDA·USDA 원문으로 바로 이동할 수 있습니다.</p>
+  </header>
+
+  <section aria-labelledby="faqLabel" id="faq">
+    <span class="eyebrow" data-i18n="q.faq.label">자주 묻는 질문</span>
+    <div class="qa-list" style="margin-top:18px" id="faqList">
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q01</span><span class="q-text" data-i18n="q1.q">앱을 쓰려면 무엇이 필요한가요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q1.a">별도 설치나 계정 없이 웹에서 바로 사용할 수 있습니다. ‘라벨 점검기’에서 샘플을 누르거나 제품 정보를 입력해 무료 사전 점검을 시작하세요. 전체 리포트는 단건 $49 결제 후 같은 브라우저에서 즉시 열립니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q02</span><span class="q-text" data-i18n="q2.q">앱 결과만으로 FDA 규정을 지켰다고 볼 수 있나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q2.a">아닙니다. 앱 결과는 주요 항목에 대한 예비 점검입니다. 최종 레이블과 통관 서류는 근거 링크의 원문과 전문가 검토로 확인하셔야 합니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q03</span><span class="q-text" data-i18n="q3.q">규정은 얼마나 자주 갱신되나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q3.a">매주 새 규정 변경을 찾고 기존 항목도 원문으로 다시 확인합니다. 기준일이 열흘 넘게 갱신되지 않으면 화면과 리포트에 경고가 표시됩니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q04</span><span class="q-text" data-i18n="q4.q">올린 레이블 사진과 성분 정보는 저장되나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q4.a">레이블 사진과 입력 내용은 이용자 브라우저에서 점검에만 쓰이며 서버에 저장되지 않습니다. 신청 폼으로 보낸 회사명·이메일 등 연락처만 상담을 위해 보관합니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q05</span><span class="q-text" data-i18n="q5.q">결제 후 잠금 해제와 환불은 어떻게 되나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q5.a">Stripe 결제가 끝나면 자동으로 돌아와 전체 리포트가 열립니다. 디지털 리포트 특성상 제공 후 환불은 제한되며, 중복 결제·기술적 오류는 전액 환불합니다. 자세한 내용은 이용약관을 확인하세요.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q06</span><span class="q-text" data-i18n="q6.q">PROFESSIONAL 구독에는 무엇이 포함되나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q6.a">무제한 제품 점검, AI 레이블 판독과 직접 검수, 관세·수입원가 계산기, 매주 원문으로 확인한 최신 규정 반영이 포함됩니다. 월 단위로 결제하며 다음 결제일 전에 해지할 수 있습니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q07</span><span class="q-text" data-i18n="q7.q">정밀 검토(EXPERT REVIEW)는 어떤 일을 해 주나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q7.a">레이블 수정안 디자인, 시설등록(FFR)·FSVP 서류, FCE/SID, USDA 퍼밋 신청까지 대행합니다. 범위와 비용은 건별 견적으로 확정합니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q08</span><span class="q-text" data-i18n="q8.q">한국과 미국의 색소 번호는 어떻게 다른가요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q8.a">예를 들어 한국의 황색4호는 미국의 FD&amp;C Yellow No. 5입니다. 치자황색소·홍국·홍화 같은 한국산 천연색소는 미국 색소 허가목록에 없어 그대로 수출하면 통관에서 문제가 될 수 있습니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q09</span><span class="q-text" data-i18n="q9.q">USDA 관할 제품은 무엇인가요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q9.a">고기·가금류(계란 포함)와 그 가공품은 USDA FSIS 관할이며 FDA 라벨 규정과 요건이 다릅니다. 우유·꿀 등 동물성 원료는 FDA와 APHIS 요건을 함께 확인해야 합니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q10</span><span class="q-text" data-i18n="q10.q">관세 계산기 결과를 그대로 써도 되나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q10.a">참고용 예시입니다. 실제 관세율은 품목 분류(HTS), 원산지, 한미 FTA 적용 여부, Chapter 99 추가관세에 따라 달라지므로 관세사와 CBP 확인이 필요합니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q11</span><span class="q-text" data-i18n="q11.q">4개국어 지원과 링크 공유는 어떻게 하나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q11.a">한국어·English·中文·日本語를 지원합니다. 우측 상단 언어 선택을 쓰거나 주소 끝에 ?lang=en / ?lang=ja / ?lang=zh 를 붙여 공유하면 해당 언어로 열립니다.</p>
+    </details>
+    <details class="qa">
+      <summary><span class="q-mark" aria-hidden="true">Q12</span><span class="q-text" data-i18n="q12.q">정밀 검토나 제휴 문의는 어디로 보내나요?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <p class="qa-a" data-i18n="q12.a">info@sobanpartners.com 또는 KakaoTalk: SOBAN으로 연락 주시거나, 홈페이지의 이용 신청 양식을 보내 주세요. 영업일 기준 1~2일 내에 회신드립니다.</p>
+    </details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="srcTitle" id="sources">
+    <span class="eyebrow" data-i18n="src.eyebrow">주요 규정 근거 · Primary sources</span>
+    <h2 id="srcTitle" data-i18n="src.title">모든 판정의 근거가 되는 원문</h2>
+    <p class="lead" data-i18n="src.lead">아래 링크는 연방규정집(eCFR), FDA, USDA, 연방관보, 주(州) 입법기관의 원문으로 바로 연결됩니다. 각 항목의 설명은 한국 식품 수출에서 자주 확인하는 포인트입니다.</p>
+    <div class="sec-body" id="srcGroups">
+    <div class="src-group" data-group="g1">
+      <h3 data-i18n="src.g1">FDA 라벨·표시</h3>
+      <div class="src-list">
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 101</span>
+          <span class="name">Food Labeling<small data-i18n="s.ecfr101">라벨 표시 전반 — 필수 표시 항목과 원재료명</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR 101.9</span>
+          <span class="name">Nutrition Labeling<small data-i18n="s.ecfr1019">미국식 Nutrition Facts 서식·% Daily Value 계산 기준</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-B/section-101.22" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR 101.22</span>
+          <span class="name">Spices, Flavorings, Colorings and Chemical Preservatives<small data-i18n="s.ecfr10122">향료·착색료·화학 보존료의 표시 규칙</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-questions-and-answers-regarding-food-allergen-labeling-edition-5" target="_blank" rel="noopener noreferrer">
+          <span class="code">FD&amp;C Act §403(w)</span>
+          <span class="name">Food Allergen Labeling — FDA Q&amp;A Guidance (Ed. 5, 2025)<small data-i18n="s.allergen">9대 주요 알레르겐과 ‘Contains’ 표시 의무(FALCPA·FASTER Act)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+      </div>
+    </div>
+    <div class="src-group" data-group="g2">
+      <h3 data-i18n="src.g2">색소·첨가물</h3>
+      <div class="src-list">
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 73</span>
+          <span class="name">Color Additives Exempt from Certification<small data-i18n="s.ecfr73">인증 면제 색소 목록 — 치자황색소 등 미등재 색소 판단의 기준</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-74" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 74</span>
+          <span class="name">Color Additives Subject to Certification<small data-i18n="s.ecfr74">FDA 인증 대상 색소(FD&amp;C 계열) 목록</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-82" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 82</span>
+          <span class="name">Listing of Certified Provisionally Listed Colors<small data-i18n="s.ecfr82">잠정 등재 색소 목록</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/hfp-constituent-updates/fda-revoke-authorization-use-red-no-3-food-and-ingested-drugs" target="_blank" rel="noopener noreferrer">
+          <span class="code">FD&amp;C Red No. 3</span>
+          <span class="name">FDA Revokes Authorization for Use of Red No. 3 in Food<small data-i18n="s.red3">FD&amp;C Red No. 3(적색3호) 식품 사용 허가 철회 — 제조사 재구성 기한 2027-01-15</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/food-additives-petitions/final-determination-regarding-partially-hydrogenated-oils-removing-trans-fat" target="_blank" rel="noopener noreferrer">
+          <span class="code">PHO</span>
+          <span class="name">Final Determination Regarding Partially Hydrogenated Oils<small data-i18n="s.pho">부분경화유(PHO)는 GRAS가 아님 — 트랜스지방 규제</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+      </div>
+    </div>
+    <div class="src-group" data-group="g3">
+      <h3 data-i18n="src.g3">등록·신고·검증</h3>
+      <div class="src-list">
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 1, Subpart H</span>
+          <span class="name">Registration of Food Facilities<small data-i18n="s.ecfr1h">식품시설 등록(FFR) — 짝수년 갱신·미국 내 U.S. Agent</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-I" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 1, Subpart I</span>
+          <span class="name">Prior Notice of Imported Food<small data-i18n="s.ecfr1i">수입식품 사전통보(Prior Notice) — 도착 전 제출</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-L" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 1, Subpart L</span>
+          <span class="name">Foreign Supplier Verification Programs (FSVP)<small data-i18n="s.ecfr1l">미국 수입자 FSVP — 공급자 검증 의무</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/food-safety-modernization-act-fsma/final-rule-foreign-supplier-verification-programs-fsvp-key-requirements" target="_blank" rel="noopener noreferrer">
+          <span class="code">FDA FSVP</span>
+          <span class="name">Final Rule on FSVP: Key Requirements<small data-i18n="s.fsvp">FSVP 최종 규칙 핵심 요건과 면제</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/registration-food-facilities-and-other-submissions" target="_blank" rel="noopener noreferrer">
+          <span class="code">FDA Facility Registration</span>
+          <span class="name">Registration of Food Facilities and Other Submissions<small data-i18n="s.ffr">FDA 식품시설 등록 제도 안내</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/industry/fda-import-process/prior-notice-imported-foods" target="_blank" rel="noopener noreferrer">
+          <span class="code">FDA Prior Notice</span>
+          <span class="name">Prior Notice of Imported Foods<small data-i18n="s.pn">FDA 사전통보 제도 안내(PNSI·ABI/ACE)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/food-imports-exports/importing-food-products-united-states" target="_blank" rel="noopener noreferrer">
+          <span class="code">FDA Importing Food</span>
+          <span class="name">Importing Food Products into the United States<small data-i18n="s.import">미국 식품 수입 절차 총괄 안내</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+      </div>
+    </div>
+    <div class="src-group" data-group="g4">
+      <h3 data-i18n="src.g4">공정·HACCP·추적성</h3>
+      <div class="src-list">
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-108" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 108</span>
+          <span class="name">Emergency Permit Control (FCE Registration &amp; Process Filing)<small data-i18n="s.ecfr108">FCE 등록·SID 공정신고(산성화·저산성 통조림 식품)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.fda.gov/food/registration-food-facilities-and-other-submissions/establishment-registration-process-filing-acidified-and-low-acid-canned-foods-lacf" target="_blank" rel="noopener noreferrer">
+          <span class="code">FDA LACF/AF</span>
+          <span class="name">Establishment Registration &amp; Process Filing for Acidified and Low-Acid Canned Foods<small data-i18n="s.lacf">LACF/AF 업소등록 및 공정신고 절차</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-113" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 113</span>
+          <span class="name">Thermally Processed Low-Acid Foods Packaged in Hermetically Sealed Containers<small data-i18n="s.ecfr113">저산성 통조림 식품의 열처리 요건</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-114" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 114</span>
+          <span class="name">Acidified Foods<small data-i18n="s.ecfr114">산성화 식품의 제조·포장 요건</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-123" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 123</span>
+          <span class="name">Fish and Fishery Products (Seafood HACCP)<small data-i18n="s.ecfr123">수산물·수산가공품 HACCP</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-120" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 120</span>
+          <span class="name">Hazard Analysis and Critical Control Point (HACCP) Systems (Juice)<small data-i18n="s.ecfr120">주스 HACCP</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-S" target="_blank" rel="noopener noreferrer">
+          <span class="code">21 CFR Part 1, Subpart S</span>
+          <span class="name">Food Traceability Rule (FSMA 204)<small data-i18n="s.ecfr1s">식품 추적성 규칙(FSMA 204) — 추가 기록 요건</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+      </div>
+    </div>
+    <div class="src-group" data-group="g5">
+      <h3 data-i18n="src.g5">관할·주(州) 규제·관세</h3>
+      <div class="src-list">
+        <a class="src" href="https://www.fsis.usda.gov/" target="_blank" rel="noopener noreferrer">
+          <span class="code">USDA FSIS</span>
+          <span class="name">Food Safety and Inspection Service<small data-i18n="s.fsis">육류·가금류·계란 가공품 관할 기관</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.aphis.usda.gov/" target="_blank" rel="noopener noreferrer">
+          <span class="code">USDA APHIS</span>
+          <span class="name">Animal and Plant Health Inspection Service<small data-i18n="s.aphis">동물성·식물성 원료의 수입 허가·검역</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB418" target="_blank" rel="noopener noreferrer">
+          <span class="code">California AB 418</span>
+          <span class="name">California Food Safety Act (2023)<small data-i18n="s.ab418">캘리포니아 식품안전법 — 브롬화식물유 등 4종 첨가물 금지(2027-01-01 시행)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://oag.ca.gov/prop65" target="_blank" rel="noopener noreferrer">
+          <span class="code">California Prop 65</span>
+          <span class="name">Safe Drinking Water and Toxic Enforcement Act<small data-i18n="s.prop65">캘리포니아 65호 제안 — 유해물질 경고 의무</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&amp;Bill=SB25" target="_blank" rel="noopener noreferrer">
+          <span class="code">Texas SB 25</span>
+          <span class="name">Texas Senate Bill 25 (89R)<small data-i18n="s.sb25">텍사스 SB 25 — 일부 첨가물 사용 제한(2027-01-01 시행)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">
+          <span class="code">USITC HTS</span>
+          <span class="name">Harmonized Tariff Schedule of the United States<small data-i18n="s.hts">미국 통합관세율표(HTS) 공식 조회</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://rulings.cbp.gov/ruling/N350768" target="_blank" rel="noopener noreferrer">
+          <span class="code">CBP Ruling N350768</span>
+          <span class="name">Kimchi classification — HTS 2005.99.97, 11.2%<small data-i18n="s.n350768">CBP 품목분류 예시: 김치 HTS 2005.99.97 · MFN 11.2%</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-19/chapter-I/part-24/subpart-C/section-24.23" target="_blank" rel="noopener noreferrer">
+          <span class="code">19 CFR 24.23</span>
+          <span class="name">Merchandise Processing Fee (MPF)<small data-i18n="s.cfr2423">상품처리수수료(MPF) — 0.3464%, 한도는 매 회계연도 조정</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.ecfr.gov/current/title-19/chapter-I/part-24/subpart-C/section-24.24" target="_blank" rel="noopener noreferrer">
+          <span class="code">19 CFR 24.24</span>
+          <span class="name">Harbor Maintenance Fee (HMF)<small data-i18n="s.cfr2424">항만유지수수료(HMF) — 해상화물 0.125%</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.cbp.gov/trade/basic-import-export/user-fee-table" target="_blank" rel="noopener noreferrer">
+          <span class="code">CBP User Fee Table</span>
+          <span class="name">User fees — FY2027 MPF $34.58–$670.86<small data-i18n="s.cbpuf">CBP 수수료표 — FY2027 MPF $34.58~$670.86</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+        <a class="src" href="https://www.federalregister.gov/documents/full_text/html/2026/07/31/2026-15530.html" target="_blank" rel="noopener noreferrer">
+          <span class="code">CBP Dec. 26-14</span>
+          <span class="name">Customs User Fees Adjusted for FY2027 (Federal Register)<small data-i18n="s.fr3027">CBP Dec. 26-14 — FY2027 수수료 조정 고시(연방관보)</small></span>
+          <span class="go" data-i18n="src.open">원문 열기</span>
+        </a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contactTitle" id="contact">
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap">
+      <div style="min-width:0">
+        <h2 id="contactTitle" data-i18n="q.contact.title" style="margin-top:0">더 궁금한 점이 있나요?</h2>
+        <p class="lead" data-i18n="q.contact.body" style="margin-top:6px">info@sobanpartners.com · KakaoTalk: SOBAN · 영업일 기준 1~2일 내에 회신드립니다.</p>
+      </div>
+      <a class="btn btn-key" href="index.html#join" data-i18n="q.contact.cta">이용 신청하러 가기</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="logo-mark" aria-hidden="true">SP</span><span>SOBAN PARTNERS</span></div>
+      <div class="foot-links">
+        <span>© 2026 Soban Partners</span>
+        <a href="terms.html" data-i18n="foot.terms">이용약관·환불정책</a>
+        <a href="mailto:info@sobanpartners.com">info@sobanpartners.com</a>
+        <span>KakaoTalk: SOBAN</span>
+      </div>
+    </div>
+    <p class="foot-disc" data-i18n="site.footDisc">소반 파트너스의 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다.</p>
+  </div>
+</footer>
+<script>window.SOBAN_PAGE_I18N = {"ko": {"brandName": "SOBAN PARTNERS 소반 파트너스", "nav.aria": "주 메뉴", "nav.home": "홈", "nav.checker": "라벨 점검기", "nav.tariff": "관세 계산기", "nav.plans": "이용 방법", "nav.qna": "Q&A", "nav.homeAria": "소반 파트너스 홈", "site.footDisc": "소반 파트너스의 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다.", "foot.terms": "이용약관·환불정책", "langAria": "언어 선택", "docTitle": "Q&A 및 규정 근거 — Soban Partners", "q.head.eyebrow": "Q&A · 규정 근거", "q.head.title": "자주 묻는 질문과 원문으로 확인하는 규정 출처", "q.head.lead": "앱 사용, 결제·환불, 규제 판단의 근거에 대해 자주 묻는 질문을 모았습니다. 아래 ‘주요 규정 근거’에서 eCFR·FDA·USDA 원문으로 바로 이동할 수 있습니다.", "q.faq.label": "자주 묻는 질문", "q1.q": "앱을 쓰려면 무엇이 필요한가요?", "q1.a": "별도 설치나 계정 없이 웹에서 바로 사용할 수 있습니다. ‘라벨 점검기’에서 샘플을 누르거나 제품 정보를 입력해 무료 사전 점검을 시작하세요. 전체 리포트는 단건 $49 결제 후 같은 브라우저에서 즉시 열립니다.", "q2.q": "앱 결과만으로 FDA 규정을 지켰다고 볼 수 있나요?", "q2.a": "아닙니다. 앱 결과는 주요 항목에 대한 예비 점검입니다. 최종 레이블과 통관 서류는 근거 링크의 원문과 전문가 검토로 확인하셔야 합니다.", "q3.q": "규정은 얼마나 자주 갱신되나요?", "q3.a": "매주 새 규정 변경을 찾고 기존 항목도 원문으로 다시 확인합니다. 기준일이 열흘 넘게 갱신되지 않으면 화면과 리포트에 경고가 표시됩니다.", "q4.q": "올린 레이블 사진과 성분 정보는 저장되나요?", "q4.a": "레이블 사진과 입력 내용은 이용자 브라우저에서 점검에만 쓰이며 서버에 저장되지 않습니다. 신청 폼으로 보낸 회사명·이메일 등 연락처만 상담을 위해 보관합니다.", "q5.q": "결제 후 잠금 해제와 환불은 어떻게 되나요?", "q5.a": "Stripe 결제가 끝나면 자동으로 돌아와 전체 리포트가 열립니다. 디지털 리포트 특성상 제공 후 환불은 제한되며, 중복 결제·기술적 오류는 전액 환불합니다. 자세한 내용은 이용약관을 확인하세요.", "q6.q": "PROFESSIONAL 구독에는 무엇이 포함되나요?", "q6.a": "무제한 제품 점검, AI 레이블 판독과 직접 검수, 관세·수입원가 계산기, 매주 원문으로 확인한 최신 규정 반영이 포함됩니다. 월 단위로 결제하며 다음 결제일 전에 해지할 수 있습니다.", "q7.q": "정밀 검토(EXPERT REVIEW)는 어떤 일을 해 주나요?", "q7.a": "레이블 수정안 디자인, 시설등록(FFR)·FSVP 서류, FCE/SID, USDA 퍼밋 신청까지 대행합니다. 범위와 비용은 건별 견적으로 확정합니다.", "q8.q": "한국과 미국의 색소 번호는 어떻게 다른가요?", "q8.a": "예를 들어 한국의 황색4호는 미국의 FD&C Yellow No. 5입니다. 치자황색소·홍국·홍화 같은 한국산 천연색소는 미국 색소 허가목록에 없어 그대로 수출하면 통관에서 문제가 될 수 있습니다.", "q9.q": "USDA 관할 제품은 무엇인가요?", "q9.a": "고기·가금류(계란 포함)와 그 가공품은 USDA FSIS 관할이며 FDA 라벨 규정과 요건이 다릅니다. 우유·꿀 등 동물성 원료는 FDA와 APHIS 요건을 함께 확인해야 합니다.", "q10.q": "관세 계산기 결과를 그대로 써도 되나요?", "q10.a": "참고용 예시입니다. 실제 관세율은 품목 분류(HTS), 원산지, 한미 FTA 적용 여부, Chapter 99 추가관세에 따라 달라지므로 관세사와 CBP 확인이 필요합니다.", "q11.q": "4개국어 지원과 링크 공유는 어떻게 하나요?", "q11.a": "한국어·English·中文·日本語를 지원합니다. 우측 상단 언어 선택을 쓰거나 주소 끝에 ?lang=en / ?lang=ja / ?lang=zh 를 붙여 공유하면 해당 언어로 열립니다.", "q12.q": "정밀 검토나 제휴 문의는 어디로 보내나요?", "q12.a": "info@sobanpartners.com 또는 KakaoTalk: SOBAN으로 연락 주시거나, 홈페이지의 이용 신청 양식을 보내 주세요. 영업일 기준 1~2일 내에 회신드립니다.", "src.eyebrow": "주요 규정 근거 · Primary sources", "src.title": "모든 판정의 근거가 되는 원문", "src.lead": "아래 링크는 연방규정집(eCFR), FDA, USDA, 연방관보, 주(州) 입법기관의 원문으로 바로 연결됩니다. 각 항목의 설명은 한국 식품 수출에서 자주 확인하는 포인트입니다.", "src.g1": "FDA 라벨·표시", "src.g2": "색소·첨가물", "src.g3": "등록·신고·검증", "src.g4": "공정·HACCP·추적성", "src.g5": "관할·주(州) 규제·관세", "src.open": "원문 열기", "s.ecfr101": "라벨 표시 전반 — 필수 표시 항목과 원재료명", "s.ecfr1019": "미국식 Nutrition Facts 서식·% Daily Value 계산 기준", "s.ecfr10122": "향료·착색료·화학 보존료의 표시 규칙", "s.allergen": "9대 주요 알레르겐과 ‘Contains’ 표시 의무(FALCPA·FASTER Act)", "s.ecfr73": "인증 면제 색소 목록 — 치자황색소 등 미등재 색소 판단의 기준", "s.ecfr74": "FDA 인증 대상 색소(FD&C 계열) 목록", "s.ecfr82": "잠정 등재 색소 목록", "s.red3": "FD&C Red No. 3(적색3호) 식품 사용 허가 철회 — 제조사 재구성 기한 2027-01-15", "s.pho": "부분경화유(PHO)는 GRAS가 아님 — 트랜스지방 규제", "s.ecfr1h": "식품시설 등록(FFR) — 짝수년 갱신·미국 내 U.S. Agent", "s.ecfr1i": "수입식품 사전통보(Prior Notice) — 도착 전 제출", "s.ecfr1l": "미국 수입자 FSVP — 공급자 검증 의무", "s.fsvp": "FSVP 최종 규칙 핵심 요건과 면제", "s.ffr": "FDA 식품시설 등록 제도 안내", "s.pn": "FDA 사전통보 제도 안내(PNSI·ABI/ACE)", "s.import": "미국 식품 수입 절차 총괄 안내", "s.ecfr108": "FCE 등록·SID 공정신고(산성화·저산성 통조림 식품)", "s.lacf": "LACF/AF 업소등록 및 공정신고 절차", "s.ecfr113": "저산성 통조림 식품의 열처리 요건", "s.ecfr114": "산성화 식품의 제조·포장 요건", "s.ecfr123": "수산물·수산가공품 HACCP", "s.ecfr120": "주스 HACCP", "s.ecfr1s": "식품 추적성 규칙(FSMA 204) — 추가 기록 요건", "s.fsis": "육류·가금류·계란 가공품 관할 기관", "s.aphis": "동물성·식물성 원료의 수입 허가·검역", "s.ab418": "캘리포니아 식품안전법 — 브롬화식물유 등 4종 첨가물 금지(2027-01-01 시행)", "s.prop65": "캘리포니아 65호 제안 — 유해물질 경고 의무", "s.sb25": "텍사스 SB 25 — 일부 첨가물 사용 제한(2027-01-01 시행)", "s.hts": "미국 통합관세율표(HTS) 공식 조회", "s.n350768": "CBP 품목분류 예시: 김치 HTS 2005.99.97 · MFN 11.2%", "s.cfr2423": "상품처리수수료(MPF) — 0.3464%, 한도는 매 회계연도 조정", "s.cfr2424": "항만유지수수료(HMF) — 해상화물 0.125%", "s.cbpuf": "CBP 수수료표 — FY2027 MPF $34.58~$670.86", "s.fr3027": "CBP Dec. 26-14 — FY2027 수수료 조정 고시(연방관보)", "q.contact.title": "더 궁금한 점이 있나요?", "q.contact.body": "info@sobanpartners.com · KakaoTalk: SOBAN · 영업일 기준 1~2일 내에 회신드립니다.", "q.contact.cta": "이용 신청하러 가기"}, "en": {"brandName": "SOBAN PARTNERS", "nav.aria": "Main menu", "nav.home": "Home", "nav.checker": "Label Check", "nav.tariff": "Duty Calculator", "nav.plans": "Plans", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners home", "site.footDisc": "Soban Partners app results and review comments are general information and preliminary opinions, not legal advice, FDA or USDA approval, or a guarantee of compliance.", "foot.terms": "Terms & refund policy", "langAria": "Select language", "docTitle": "Q&A and regulation sources — Soban Partners", "q.head.eyebrow": "Q&A · Regulation sources", "q.head.title": "Frequently asked questions and the primary sources behind them", "q.head.lead": "Answers on using the app, payment and refunds, and the basis for regulatory findings. The “Primary sources” list below links straight to eCFR, FDA and USDA texts.", "q.faq.label": "Frequently asked questions", "q1.q": "What do I need to use the app?", "q1.a": "Nothing to install and no account. Open the Label Check, tap a sample or enter product data to run a free pre-check. The full report opens right away in the same browser after a $49 single-check payment.", "q2.q": "Does a clean result mean FDA compliance?", "q2.a": "No. Results are a preliminary check of key points. Confirm final labels and entry documents against the linked sources and with an expert.", "q3.q": "How often are the rules updated?", "q3.a": "Weekly. New regulatory changes are searched and existing entries are re-checked against the source; if the baseline has not been re-verified for over ten days, the app and reports show a warning.", "q4.q": "Are my label photos and formulas stored?", "q4.a": "Label photos and form entries are used for the review in your browser only and are not stored on a server. Only contact details sent through the request form (company, email and so on) are kept to reply to you.", "q5.q": "How do unlocking and refunds work after payment?", "q5.a": "After Stripe checkout you return automatically with the full report unlocked. Because the report is delivered digitally, refunds after delivery are limited; duplicate charges and technical errors are refunded in full. See the Terms for details.", "q6.q": "What is included in PROFESSIONAL?", "q6.a": "Unlimited product checks, AI label-image reading with a direct review, the duty and landed cost calculator, and rules re-verified weekly against the source. Billed monthly and cancellable before the next billing date.", "q7.q": "What does EXPERT REVIEW do?", "q7.a": "We produce corrected label artwork, prepare facility registration (FFR) and FSVP files, handle FCE/SID, and file USDA permit applications. Scope and fees are quoted per project.", "q8.q": "How do Korean and US color numbers differ?", "q8.a": "For example, Korea’s Yellow No. 4 is FD&C Yellow No. 5 in the US. Korean natural colors such as gardenia yellow, monascus and safflower are not on the US permitted color list and can be stopped at import if exported as-is.", "q9.q": "Which products does USDA regulate?", "q9.a": "Meat, poultry (including egg products) and their processed products fall under USDA FSIS, with requirements different from FDA labeling rules. For dairy, honey and other animal-derived ingredients, check FDA and APHIS requirements together.", "q10.q": "Can I rely on the duty calculator result as-is?", "q10.a": "It is a reference example. Actual rates depend on HTS classification, origin, KORUS eligibility and Chapter 99 additional duties, so confirm with a customs broker and CBP.", "q11.q": "How do the four languages and link sharing work?", "q11.a": "Korean, English, Chinese and Japanese are supported. Use the language selector in the top right, or share a link with ?lang=en / ?lang=ja / ?lang=zh appended to open in that language.", "q12.q": "Where do I send an expert review or partnership inquiry?", "q12.a": "Email info@sobanpartners.com, message KakaoTalk: SOBAN, or use the request form on the home page. We reply within 1–2 business days.", "src.eyebrow": "Primary sources", "src.title": "The source texts behind every finding", "src.lead": "These links go straight to the eCFR, FDA, USDA, Federal Register and state legislature texts. Each note highlights what Korean food exporters commonly check there.", "src.g1": "FDA labeling", "src.g2": "Colors & additives", "src.g3": "Registration, notice & verification", "src.g4": "Process, HACCP & traceability", "src.g5": "Jurisdiction, state law & duty", "src.open": "Open source", "s.ecfr101": "General food labeling — mandatory elements and ingredient declaration", "s.ecfr1019": "US Nutrition Facts format and % Daily Value calculation", "s.ecfr10122": "Declaration of spices, flavorings, colorings and chemical preservatives", "s.allergen": "The 9 major allergens and “Contains” labeling (FALCPA · FASTER Act)", "s.ecfr73": "Color additives exempt from certification — basis for unlisted colors such as gardenia yellow", "s.ecfr74": "Certified color additives (FD&C series)", "s.ecfr82": "Provisionally listed color additives", "s.red3": "FD&C Red No. 3 revocation in food — food reformulation deadline 2027-01-15", "s.pho": "Partially hydrogenated oils are no longer GRAS — trans fat rule", "s.ecfr1h": "Food facility registration (FFR) — biennial renewal, US Agent", "s.ecfr1i": "Prior Notice of imported food before arrival", "s.ecfr1l": "FSVP obligations of the US importer", "s.fsvp": "FSVP final rule key requirements and exemptions", "s.ffr": "FDA food facility registration overview", "s.pn": "FDA Prior Notice overview (PNSI · ABI/ACE)", "s.import": "Overview of importing food products into the US", "s.ecfr108": "FCE registration and SID process filing (acidified / low-acid canned foods)", "s.lacf": "LACF/AF establishment registration and process filing", "s.ecfr113": "Thermally processed low-acid foods in sealed containers", "s.ecfr114": "Acidified foods", "s.ecfr123": "Fish and fishery products HACCP", "s.ecfr120": "Juice HACCP", "s.ecfr1s": "Food Traceability Rule (FSMA 204) — additional records", "s.fsis": "USDA FSIS — jurisdiction over meat, poultry and egg products", "s.aphis": "Animal and plant ingredient import permits and quarantine", "s.ab418": "California Food Safety Act — bans four additives incl. brominated vegetable oil (effective 2027-01-01)", "s.prop65": "California Proposition 65 — warning requirement", "s.sb25": "Texas SB 25 — restricts certain additives (effective 2027-01-01)", "s.hts": "Official Harmonized Tariff Schedule of the United States", "s.n350768": "CBP classification example: kimchi under HTS 2005.99.97, MFN 11.2%", "s.cfr2423": "Merchandise Processing Fee — 0.3464%, limits adjusted each fiscal year", "s.cfr2424": "Harbor Maintenance Fee — 0.125% on ocean cargo", "s.cbpuf": "CBP User Fee Table — FY2027 MPF $34.58–$670.86", "s.fr3027": "CBP Dec. 26-14 — FY2027 user fee adjustment (Federal Register)", "q.contact.title": "Still have a question?", "q.contact.body": "info@sobanpartners.com · KakaoTalk: SOBAN · We reply within 1–2 business days.", "q.contact.cta": "Go to request access"}, "ja": {"brandName": "SOBAN PARTNERS", "nav.aria": "メインメニュー", "nav.home": "ホーム", "nav.checker": "ラベル点検", "nav.tariff": "関税計算", "nav.plans": "利用方法", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners ホーム", "site.footDisc": "Soban Partners のアプリ結果とレビューは一般情報・予備的意見であり、法的助言、FDA・USDAの承認、適合の保証ではありません。", "foot.terms": "利用規約・返金ポリシー", "langAria": "言語選択", "docTitle": "Q&A・規制根拠 — Soban Partners", "q.head.eyebrow": "Q&A · 規制根拠", "q.head.title": "よくある質問と、原典で確認する規制出典", "q.head.lead": "アプリの使い方、決済・返金、規制判断の根拠についての質問をまとめました。下の「主要な規制根拠」からeCFR・FDA・USDAの原文へ直接移動できます。", "q.faq.label": "よくある質問", "q1.q": "アプリを使うには何が必要ですか？", "q1.a": "インストールもアカウントも不要で、ウェブですぐ使えます。「ラベル点検」でサンプルを押すか製品情報を入力して無料の事前チェックを始めてください。全レポートは単品 $49 の決済後に同じブラウザですぐ開きます。", "q2.q": "アプリの結果だけでFDA規制を守ったと言えますか？", "q2.a": "いいえ。結果は主要項目の予備チェックです。最終ラベルと通関書類は、根拠リンクの原文と専門家のレビューで確認してください。", "q3.q": "規制はどのくらいの頻度で更新されますか？", "q3.a": "毎週です。新しい変更を探し、既存項目も原典と照合し直します。基準日が10日以上更新されない場合は、画面とレポートに警告が表示されます。", "q4.q": "アップロードしたラベル写真や配合は保存されますか？", "q4.a": "ラベル写真と入力内容はブラウザ内での審査にのみ使われ、サーバーには保存されません。申込フォームで送った会社名・メールなどの連絡先のみ、返信のために保管します。", "q5.q": "決済後のロック解除と返金はどうなりますか？", "q5.a": "Stripeの決済が終わると自動で戻り、全レポートのロックが解除されます。デジタルレポートの性質上、提供後の返金は制限され、二重決済や技術的な不具合は全額返金します。詳細は利用規約をご確認ください。", "q6.q": "PROFESSIONALには何が含まれますか？", "q6.a": "無制限の製品点検、AIラベル読み取りと直接レビュー、関税・着地原価計算、毎週原典で確認した最新規制の反映が含まれます。月額決済で、次の請求日前に解約できます。", "q7.q": "専門家レビュー（EXPERT REVIEW）は何をしてくれますか？", "q7.a": "修正済みラベルデザイン、施設登録（FFR）・FSVP書類、FCE/SID、USDA許可申請まで代行します。範囲と費用は案件ごとの見積で決めます。", "q8.q": "韓国と米国の色素番号はどう違いますか？", "q8.a": "例えば韓国の黄色4号は米国のFD&C Yellow No. 5です。クチナシ黄・紅麹・ベニバナなど韓国の天然色素は米国の許可色素リストにないため、そのまま輸出すると通関で問題になることがあります。", "q9.q": "USDAの管轄になる製品は何ですか？", "q9.a": "食肉・家禽（卵を含む）とその加工品はUSDA FSISの管轄で、FDAの表示規定とは要件が異なります。乳・はちみつなど動物性原料はFDAとAPHISの要件を併せて確認する必要があります。", "q10.q": "関税計算の結果をそのまま使えますか？", "q10.a": "参考例です。実際の税率は品目分類（HTS）、原産地、韓米FTAの適用、Chapter 99の追加関税で変わるため、通関士とCBPへの確認が必要です。", "q11.q": "4言語対応とリンク共有はどうなっていますか？", "q11.a": "韓国語・English・中文・日本語に対応しています。右上の言語選択を使うか、URLの末尾に ?lang=en / ?lang=ja / ?lang=zh を付けて共有すると、その言語で開きます。", "q12.q": "専門家レビューや提携の問い合わせはどこへ？", "q12.a": "info@sobanpartners.com、KakaoTalk: SOBAN、またはホームページの利用申込フォームからご連絡ください。営業日1〜2日以内にご返信します。", "src.eyebrow": "主要な規制根拠 · Primary sources", "src.title": "すべての判断の根拠となる原典", "src.lead": "下のリンクはeCFR、FDA、USDA、連邦官報、州議会の原文へ直接つながります。各項目の説明は、韓国食品の輸出でよく確認するポイントです。", "src.g1": "FDAのラベル・表示", "src.g2": "着色料・添加物", "src.g3": "登録・通知・検証", "src.g4": "工程・HACCP・追跡性", "src.g5": "管轄・州法・関税", "src.open": "原文を開く", "s.ecfr101": "食品表示全般 — 必須表示項目と原材料表示", "s.ecfr1019": "米国式Nutrition Factsの様式と% Daily Valueの計算基準", "s.ecfr10122": "香辛料・着色料・化学保存料の表示ルール", "s.allergen": "主要アレルゲン9品目と「Contains」表示義務（FALCPA・FASTER Act）", "s.ecfr73": "認証免除色素のリスト — クチナシ黄など未登録色素の判断基準", "s.ecfr74": "FDA認証対象色素（FD&C系）のリスト", "s.ecfr82": "暫定登録色素のリスト", "s.red3": "FD&C Red No. 3（赤色3号）の食品使用許可撤回 — 再配合の期限 2027-01-15", "s.pho": "部分水素添加油（PHO）はGRASではない — トランス脂肪酸規制", "s.ecfr1h": "食品施設登録（FFR）— 偶数年に更新・米国内U.S. Agent", "s.ecfr1i": "輸入食品の事前通知（Prior Notice）— 到着前の提出", "s.ecfr1l": "米国輸入者のFSVP — 供給者検証の義務", "s.fsvp": "FSVP最終規則の要点と免除", "s.ffr": "FDA食品施設登録制度の案内", "s.pn": "FDA事前通知制度の案内（PNSI・ABI/ACE）", "s.import": "米国食品輸入手続きの総合案内", "s.ecfr108": "FCE登録・SID工程届出（酸性化・低酸性缶詰食品）", "s.lacf": "LACF/AFの施設登録と工程届出の手続き", "s.ecfr113": "低酸性缶詰食品の加熱処理要件", "s.ecfr114": "酸性化食品の製造・包装要件", "s.ecfr123": "水産物・水産加工品のHACCP", "s.ecfr120": "ジュースHACCP", "s.ecfr1s": "食品追跡規則（FSMA 204）— 追加記録要件", "s.fsis": "食肉・家禽・卵加工品の管轄機関", "s.aphis": "動物性・植物性原料の輸入許可・検疫", "s.ab418": "カリフォルニア食品安全法 — 臭素化植物油など4添加物の禁止（2027-01-01施行）", "s.prop65": "カリフォルニア州Prop 65 — 有害物質の警告義務", "s.sb25": "テキサス州SB 25 — 一部添加物の使用制限（2027-01-01施行）", "s.hts": "米国統合関税率表（HTS）の公式検索", "s.n350768": "CBP分類例：キムチ HTS 2005.99.97・MFN 11.2%", "s.cfr2423": "商品処理手数料（MPF）— 0.3464%、限度額は毎会計年度調整", "s.cfr2424": "港湾維持手数料（HMF）— 海上貨物 0.125%", "s.cbpuf": "CBP手数料表 — FY2027 MPF $34.58〜$670.86", "s.fr3027": "CBP Dec. 26-14 — FY2027手数料調整告示（連邦官報）", "q.contact.title": "その他のご質問はありますか？", "q.contact.body": "info@sobanpartners.com · KakaoTalk: SOBAN · 営業日1〜2日以内にご返信します。", "q.contact.cta": "利用申込へ"}, "zh": {"brandName": "SOBAN PARTNERS", "nav.aria": "主菜单", "nav.home": "首页", "nav.checker": "标签检查", "nav.tariff": "关税计算", "nav.plans": "使用方案", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners 首页", "site.footDisc": "Soban Partners 的工具结果和审核意见为一般信息和初步意见，不构成法律意见、FDA或USDA批准或合规保证。", "foot.terms": "条款与退款政策", "langAria": "选择语言", "docTitle": "Q&A 与法规依据 — Soban Partners", "q.head.eyebrow": "Q&A · 法规依据", "q.head.title": "常见问题，以及可追溯到原文的法规出处", "q.head.lead": "这里汇总了工具使用、付款与退款、法规判断依据等常见问题。下方“主要法规依据”可直接跳转到 eCFR、FDA、USDA 原文。", "q.faq.label": "常见问题", "q1.q": "使用工具需要什么？", "q1.a": "无需安装或注册账号，网页即可使用。在“标签检查”中点击示例或输入产品信息即可开始免费预检。完整报告在单次 $49 付款后于同一浏览器立即打开。", "q2.q": "结果没有问题就代表符合FDA规定吗？", "q2.a": "不是。结果是对要点的初步检查。最终标签和入境文件请对照链接原文并咨询专家确认。", "q3.q": "法规多久更新一次？", "q3.a": "每周。我们会检索新的法规变化，并轮流对照原文复核现有条目；若基准日超过十天未重新核实，工具和报告会显示警告。", "q4.q": "上传的标签照片和配方会被保存吗？", "q4.a": "标签照片和表单内容仅在您的浏览器中用于审核，不会保存到服务器。只有通过申请表发送的公司名称、邮箱等联系方式会为回复咨询而保留。", "q5.q": "付款后如何解锁与退款？", "q5.a": "Stripe 付款完成后会自动返回并解锁完整报告。由于报告为数字内容，交付后退款受限；重复扣款和技术故障将全额退款。详情请查看使用条款。", "q6.q": "PROFESSIONAL 包含什么？", "q6.a": "无限产品检查、AI标签图片识别与直接审核、关税·到岸成本计算器，以及每周对照原文核实的最新法规。按月计费，可在下一个扣款日前取消。", "q7.q": "专家审核（EXPERT REVIEW）做什么？", "q7.a": "代为完成修改后的标签设计稿、设施注册（FFR）与FSVP文件、FCE/SID 以及 USDA 许可申请。范围与费用按项目报价确定。", "q8.q": "韩国与美国的色素编号有什么不同？", "q8.a": "例如韩国的黄色4号是美国的 FD&C Yellow No. 5。栀子黄、红曲、红花等韩国天然色素不在美国许可色素清单内，原样出口可能在清关时遇到问题。", "q9.q": "哪些产品归 USDA 管辖？", "q9.a": "肉类、禽类（含蛋制品）及其加工品归 USDA FSIS 管辖，要求与 FDA 标签规定不同。乳、蜂蜜等动物性原料需同时确认 FDA 与 APHIS 的要求。", "q10.q": "关税计算器的结果能直接使用吗？", "q10.a": "仅为参考示例。实际税率取决于商品归类（HTS）、原产地、韩美FTA适用情况以及 Chapter 99 附加关税，请与报关行和CBP确认。", "q11.q": "四种语言与链接分享如何使用？", "q11.a": "支持中文、英文、日文、韩文。可使用右上角的语言选择器，或在网址末尾加上 ?lang=en / ?lang=ja / ?lang=zh 分享，即可按该语言打开。", "q12.q": "专家审核或合作咨询发到哪里？", "q12.a": "请发送邮件至 info@sobanpartners.com、联系 KakaoTalk: SOBAN，或使用首页的申请表单。我们会在1~2个工作日内回复。", "src.eyebrow": "主要法规依据 · Primary sources", "src.title": "每项判断所依据的原文", "src.lead": "以下链接直达 eCFR、FDA、USDA、联邦公报及州立法机构原文。各项说明是韩国食品出口中常需核对的要点。", "src.g1": "FDA 标签与标示", "src.g2": "色素与添加剂", "src.g3": "注册、通报与验证", "src.g4": "工艺、HACCP 与追溯", "src.g5": "管辖、州法规与关税", "src.open": "打开原文", "s.ecfr101": "食品标签总则——必备标示项目与配料表", "s.ecfr1019": "美国营养成分表格式与 % Daily Value 计算基准", "s.ecfr10122": "香辛料、着色剂与化学防腐剂的标示规则", "s.allergen": "九大过敏原与“Contains”标示义务（FALCPA·FASTER Act）", "s.ecfr73": "免认证色素清单——栀子黄等未列入色素的判断依据", "s.ecfr74": "FDA认证色素（FD&C系列）清单", "s.ecfr82": "临时列入色素清单", "s.red3": "撤销 FD&C Red No. 3（红色3号）食品使用许可——食品重配方期限 2027-01-15", "s.pho": "部分氢化油（PHO）不再为GRAS——反式脂肪规定", "s.ecfr1h": "食品设施注册（FFR）——偶数年更新、美国境内 U.S. Agent", "s.ecfr1i": "进口食品预先通报（Prior Notice）——到港前提交", "s.ecfr1l": "美国进口商 FSVP 义务——供应商验证", "s.fsvp": "FSVP 最终规则要点与豁免", "s.ffr": "FDA 食品设施注册制度说明", "s.pn": "FDA 预先通报制度说明（PNSI·ABI/ACE）", "s.import": "美国食品进口流程总览", "s.ecfr108": "FCE 注册与 SID 工艺备案（酸化/低酸性罐头食品）", "s.lacf": "LACF/AF 企业注册与工艺备案流程", "s.ecfr113": "低酸性罐头食品热杀菌要求", "s.ecfr114": "酸化食品生产与包装要求", "s.ecfr123": "水产及水产制品 HACCP", "s.ecfr120": "果汁 HACCP", "s.ecfr1s": "食品追溯规则（FSMA 204）——附加记录要求", "s.fsis": "肉类、禽类、蛋制品管辖机构", "s.aphis": "动物性·植物性原料的进口许可与检疫", "s.ab418": "加州食品安全法——禁用溴化植物油等4种添加剂（2027-01-01生效）", "s.prop65": "加州65号提案——有害物质警示义务", "s.sb25": "德州 SB 25——限制部分添加剂使用（2027-01-01生效）", "s.hts": "美国协调关税表（HTS）官方查询", "s.n350768": "CBP 归类示例：泡菜 HTS 2005.99.97 · MFN 11.2%", "s.cfr2423": "商品处理费（MPF）——0.3464%，上下限每财年调整", "s.cfr2424": "港口维护费（HMF）——海运货物 0.125%", "s.cbpuf": "CBP 收费表——FY2027 MPF $34.58~$670.86", "s.fr3027": "CBP Dec. 26-14——FY2027 费用调整公告（联邦公报）", "q.contact.title": "还有其他问题吗？", "q.contact.body": "info@sobanpartners.com · KakaoTalk: SOBAN · 我们在1~2个工作日内回复。", "q.contact.cta": "前往申请使用"}};</script>
+<script>
+(function(){
+  'use strict';
+  var LANGS = ['ko','en','ja','zh'];
+  var LANG = 'ko';
+  var I18N = window.SOBAN_PAGE_I18N || {};
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function T(key, p){
+    var d = (I18N[LANG] && Object.prototype.hasOwnProperty.call(I18N[LANG], key)) ? I18N[LANG][key] : (I18N.ko ? I18N.ko[key] : '');
+    if (typeof d === 'function') return d(p || {});
+    return d == null ? '' : d;
+  }
+  function applyI18n(){
+    document.documentElement.lang = LANG;
+    var dt = I18N[LANG] && I18N[LANG].docTitle ? I18N[LANG].docTitle : (I18N.ko ? I18N.ko.docTitle : document.title);
+    document.title = dt;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i=0;i<nodes.length;i++){ var k=nodes[i].getAttribute('data-i18n'); if (k) nodes[i].textContent = T(k); }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j=0;j<hnodes.length;j++){ var hk=hnodes[j].getAttribute('data-i18n-html'); if (hk) hnodes[j].innerHTML = T(hk); }
+    var pnodes = document.querySelectorAll('[data-i18n-ph]');
+    for (var a=0;a<pnodes.length;a++){ pnodes[a].setAttribute('placeholder', T(pnodes[a].getAttribute('data-i18n-ph'))); }
+    var anodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var b=0;b<anodes.length;b++){ anodes[b].setAttribute('aria-label', T(anodes[b].getAttribute('data-i18n-aria'))); }
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.value = LANG;
+    try{ document.dispatchEvent(new CustomEvent('soban:lang', { detail:{ lang: LANG } })); }catch(e){}
+  }
+  function setLanguage(lang, persist){
+    if (LANGS.indexOf(lang) === -1) lang = 'ko';
+    LANG = lang;
+    if (persist !== false) lsSet('soban_lang', lang);
+    applyI18n();
+  }
+  window.sobanT = T;
+  window.sobanLang = function(){ return LANG; };
+  window.sobanSetLanguage = setLanguage;
+  function init(){
+    var ql = '';
+    try{ ql = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); }catch(e){}
+    var saved = lsGet('soban_lang');
+    if (LANGS.indexOf(ql) !== -1){ LANG = ql; lsSet('soban_lang', ql); }
+    else if (LANGS.indexOf(saved) !== -1){ LANG = saved; }
+    else { LANG = 'ko'; }
+    applyI18n();
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.addEventListener('change', function(){ setLanguage(this.value, true); });
+    var top = document.getElementById('topbar');
+    if (top){
+      var onScroll = function(){ if (window.scrollY > 8) top.classList.add('scrolled'); else top.classList.remove('scrolled'); };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      onScroll();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

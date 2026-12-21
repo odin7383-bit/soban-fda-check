@@ -3,6 +3,10 @@
 **소반 파트너스 (Soban Partners) · Soban FDA Label & FSVP Pre-Check** — 한국 식품 제조·수출사가 미국 수출 전에 라벨·성분·FSVP/FCE 준비 상태를 1분 만에 점검하는 B2B SaaS 페이지입니다.
 
 - 파일: `mini-apps/soban-fda-check/index.html` — **단일 HTML 파일**입니다. 서버·빌드·외부 라이브러리가 필요 없습니다. 파일 하나만 정적 호스팅에 올리면 바로 판매용 페이지가 됩니다.
+- **v2 사이트 구성 (2026-12-20):** `index.html`(프리미엄 B2B 랜딩 + FDA 라벨 점검기 `#checker` + 요금제 `#plans` + 이용 신청 `#join`), `tariff.html`(관세·수입원가 계산기), `qna.html`(Q&A·규정 원문 링크), `terms.html`(이용약관·환불정책·면책). 네 파일 모두 4개국어(KO·EN·JA·ZH)를 지원하며 `soban_lang` 설정을 공유합니다. 모든 페이지가 단일 HTML(인라인 CSS·JS)이라 그대로 정적 호스팅에 올리면 됩니다.
+- 결제 리다이렉트 호환: Stripe Payment Link 2건의 완료 리다이렉트(`?unlocked=1&plan=49` / `plan=199`)는 기존처럼 `index.html`에서 잠금을 즉시 해제하고 `#checker` 결과 영역으로 스크롤합니다.
+- 문의/신청 폼(`#join`): ⚙️ 설정의 n8n Webhook이 저장돼 있으면 `join_request` JSON을 POST하고, 없으면 입력 내용을 담은 `mailto:info@sobanpartners.com` 링크를 만들어 엽니다.
+- 테스트: `tests/soban-fda-check/`의 5개 Playwright 스크립트(`test_stripe_defaults.py`, `test_i18n.py`, `test_pdf_download.py`, `test_nutrition_label.py`, `test_site_pages.py`).
 - **4개국어(KO · EN · JA · ZH) 지원:** 헤더의 언어 선택으로 한국어·영어·일본어·중국어 UI를 전환하며, `?lang=en` / `?lang=ja` / `?lang=zh` 링크로 해외 고객에게 바로 공유할 수 있습니다. 일본어·중국어 원재료명도 9대 알레르겐·USDA FSIS 감지에 반영되고, 수출용 FDA 라벨 초안은 항상 영문입니다.
 - Pickle 미니앱으로도 등록되어 있어 태완님 휴대폰에서 바로 테스트할 수 있습니다.
 

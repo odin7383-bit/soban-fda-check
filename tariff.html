@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1012" media="(prefers-color-scheme: dark)">
+<meta name="description" content="한국 식품 미국 수출 관세·도착원가 계산기 — 떡볶이·김치·조미김·어묵·소스류 HTS와 MFN 관세율 예시로 단위당 미국 도착원가와 권장 도매·소매가를 계산합니다.">
+<title>관세·수입원가 계산기 — Soban Partners</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314261F'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFFDF8' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ground:#F4F1EA; --card:#FFFDF8; --fill:#ECE7DB; --fill-2:#E0D9C9;
+    --text:#14171A; --quiet:#595E66; --faint:#8A8E95;
+    --key:#14261F; --on-key:#FFFDF8;
+    --line:#DCD4C2; --line-2:#C9BFA8;
+    --accent:#1C4A39; --brass:#9A7636;
+    --red:#9B2A1B; --red-bg:#F7E5DF;
+    --amber:#7A4A05; --amber-bg:#F6E9CF;
+    --green:#16603B; --green-bg:#E0EFE6;
+    --info:#3B4654; --info-bg:#E9ECEF;
+    --topbar-bg:rgba(244,241,234,.88);
+    --serif:"Hahmlet","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,"Times New Roman",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgb(20 23 26 / .04), 0 18px 48px -20px rgb(20 23 26 / .22);
+    --r:22px; --rs:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0E1012; --card:#16191C; --fill:rgb(255 255 255 / .06); --fill-2:rgb(255 255 255 / .11);
+      --text:#F2EEE3; --quiet:#B0ACA2; --faint:#7F7C74;
+      --key:#EFE9DC; --on-key:#11140F;
+      --line:rgb(255 255 255 / .12); --line-2:rgb(255 255 255 / .2);
+      --accent:#8FC9AE; --brass:#D3AE6C;
+      --red:#FF9E94; --red-bg:rgb(255 99 88 / .16);
+      --amber:#F3C46B; --amber-bg:rgb(243 180 70 / .15);
+      --green:#74D79F; --green-bg:rgb(70 200 130 / .15);
+      --info:#C3C8D1; --info-bg:rgb(255 255 255 / .08);
+      --topbar-bg:rgba(14,16,18,.88);
+      --shadow:0 1px 2px rgb(0 0 0 / .3), 0 24px 60px -24px rgb(0 0 0 / .7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--ground); color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent}
+  html[lang="ja"] body, html[lang="zh"] body{word-break:normal}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+  a{color:inherit}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; text-align:inherit}
+  input,select,textarea{font:inherit; color:inherit}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--key); outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important; scroll-behavior:auto!important} }
+
+  /* ── top bar ─────────────────────────────── */
+  .topbar{position:sticky; top:0; z-index:60; padding-top:env(safe-area-inset-top); background:var(--topbar-bg); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); border-bottom:1px solid transparent; transition:border-color .2s}
+  .topbar.scrolled{border-bottom-color:var(--line)}
+  .topbar-in{max-width:1200px; margin:0 auto; padding:11px 22px; display:flex; align-items:center; gap:18px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); flex:0 0 auto; min-height:44px}
+  .logo-mark{width:34px; height:34px; border-radius:9px; background:var(--key); color:var(--on-key); display:grid; place-items:center; font-family:var(--serif); font-weight:700; font-size:13px; letter-spacing:.04em; flex:0 0 auto}
+  .brand-name{font-size:12.5px; font-weight:700; letter-spacing:.12em; white-space:nowrap}
+  .nav{display:flex; align-items:center; gap:2px; margin-left:auto; min-width:0}
+  .nav a{display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--quiet); text-decoration:none; white-space:nowrap; transition:background .15s, color .15s}
+  .nav a:hover{color:var(--text); background:var(--fill)}
+  .nav a[aria-current="page"]{color:var(--text); background:var(--fill)}
+  .top-actions{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+  .lang-wrap{position:relative; flex:0 0 auto}
+  .lang-wrap > svg{position:absolute; right:9px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--quiet)}
+  .lang-select{appearance:none; -webkit-appearance:none; min-height:44px; padding:0 28px 0 11px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font-size:13px; font-weight:700; letter-spacing:-.01em; cursor:pointer; line-height:1.2}
+  @media (max-width:1020px){
+    .topbar-in{flex-wrap:wrap; padding:8px 14px 0; row-gap:2px; gap:8px}
+    .logo{order:1}
+    .top-actions{order:2; margin-left:auto}
+    .nav{order:3; flex:0 0 100%; max-width:100%; overflow-x:auto; margin-left:0; padding:0 0 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{min-height:38px; padding:0 11px; font-size:13px}
+  }
+  @media (max-width:640px){
+    .brand-name{font-size:11px; letter-spacing:.08em}
+    .lang-select{padding:0 24px 0 9px; font-size:12.5px}
+  }
+
+  /* ── frame ───────────────────────────────── */
+  .wrap{max-width:1200px; margin:0 auto; padding:0 22px}
+  @media (max-width:640px){ .wrap{padding:0 14px} }
+  .page-head{padding:64px 0 34px; border-bottom:1px solid var(--line); margin-bottom:36px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brass)}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--brass)}
+  .page-head h1{font-family:var(--serif); font-weight:700; font-size:clamp(30px,4vw,48px); line-height:1.18; letter-spacing:-.025em; margin:16px 0 0; text-wrap:balance}
+  .page-head .lead{font-size:16px; line-height:1.75; color:var(--quiet); margin:16px 0 0; max-width:720px}
+  .updated{font-size:12.5px; color:var(--faint); margin-top:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px}
+  @media (max-width:640px){ .card{padding:18px} }
+  .sec{padding:56px 0 0}
+  .sec h2{font-family:var(--serif); font-weight:700; font-size:clamp(23px,2.6vw,32px); line-height:1.28; letter-spacing:-.02em; margin:12px 0 0; text-wrap:balance}
+  .sec > p.lead{font-size:15px; line-height:1.75; color:var(--quiet); margin:12px 0 0; max-width:700px}
+  .sec-body{margin-top:26px}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 20px; border-radius:999px; font-size:14.5px; font-weight:700; text-decoration:none; transition:transform .12s, background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-key{background:var(--key); color:var(--on-key)}
+  .btn-fill{background:var(--fill); color:var(--text)}
+  .btn-sm{min-height:40px; padding:0 14px; font-size:13px}
+
+  /* ── FAQ accordion ───────────────────────── */
+  .qa-list{display:flex; flex-direction:column; border-top:1px solid var(--line-2)}
+  details.qa{border-bottom:1px solid var(--line)}
+  details.qa > summary{list-style:none; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; min-height:58px; padding:18px 4px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.015em; line-height:1.45}
+  details.qa > summary::-webkit-details-marker{display:none}
+  details.qa > summary .q-mark{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--brass); letter-spacing:.06em; flex:0 0 auto; padding-top:5px; min-width:30px}
+  details.qa > summary .q-text{flex:1 1 auto; min-width:0}
+  details.qa > summary .chev{flex:0 0 auto; color:var(--quiet); transition:transform .15s ease-out; margin-top:3px}
+  details.qa[open] > summary .chev{transform:rotate(180deg)}
+  details.qa .qa-a{padding:0 4px 20px 46px; font-size:14.5px; line-height:1.8; color:var(--quiet)}
+  details.qa .qa-a b{color:var(--text); font-weight:700}
+  @media (max-width:640px){ details.qa .qa-a{padding-left:4px} }
+
+  /* ── source list ─────────────────────────── */
+  .src-group{margin-top:26px}
+  .src-group:first-child{margin-top:0}
+  .src-group h3{font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--brass); margin:0 0 10px}
+  .src-list{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+  .src{display:grid; grid-template-columns:minmax(0,190px) minmax(0,1fr) auto; gap:6px 18px; align-items:baseline; padding:14px 2px; border-bottom:1px solid var(--line); text-decoration:none; transition:background .12s}
+  .src:hover{background:var(--fill)}
+  .src .code{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--text); letter-spacing:-.01em}
+  .src .name{font-size:14px; font-weight:700; letter-spacing:-.01em; line-height:1.45}
+  .src .name small{display:block; font-size:12.5px; font-weight:500; color:var(--quiet); margin-top:2px; line-height:1.5}
+  .src .go{font-size:12px; font-weight:700; color:var(--accent); white-space:nowrap}
+  @media (max-width:760px){
+    .src{grid-template-columns:minmax(0,1fr) auto; gap:2px 12px}
+    .src .code{grid-column:1 / -1}
+    .src .go{grid-column:2; grid-row:2 / span 2; align-self:center}
+  }
+
+  /* ── terms / prose ───────────────────────── */
+  .prose{max-width:840px}
+  .prose section{padding:26px 0; border-bottom:1px solid var(--line)}
+  .prose section:last-child{border-bottom:0}
+  .prose h2{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.015em; line-height:1.35; margin:0 0 10px}
+  .prose h2 .num{font-family:var(--mono); font-size:12px; color:var(--brass); margin-right:10px; letter-spacing:.04em}
+  .prose p{font-size:14.5px; line-height:1.85; color:var(--quiet)}
+  .prose p + p{margin-top:10px}
+  .prose ul{margin:10px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; line-height:1.75; color:var(--quiet)}
+  .prose strong{color:var(--text); font-weight:700}
+  .prose a{color:var(--accent); text-underline-offset:3px}
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+  .toc a{display:inline-flex; align-items:center; min-height:38px; padding:0 13px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; font-weight:600; color:var(--quiet); text-decoration:none}
+  .toc a:hover{color:var(--text); background:var(--fill)}
+
+  /* ── tariff calculator ───────────────────── */
+  .presets{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
+  .preset{display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:52px; padding:8px 14px; border-radius:14px; background:var(--card); border:1px solid var(--line); text-align:left; transition:border-color .15s, background .15s, transform .1s}
+  .preset:active{transform:scale(.98)}
+  .preset b{font-size:13.5px; font-weight:700; letter-spacing:-.01em}
+  .preset small{font-family:var(--mono); font-size:11px; color:var(--quiet)}
+  .preset[aria-pressed="true"]{background:var(--key); color:var(--on-key); border-color:var(--key)}
+  .preset[aria-pressed="true"] small{color:inherit; opacity:.75}
+  .calc{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:20px; align-items:start}
+  @media (max-width:980px){ .calc{grid-template-columns:minmax(0,1fr)} }
+  .calc-form{display:flex; flex-direction:column; gap:20px; min-width:0}
+  .calc-block{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; display:flex; flex-direction:column; gap:14px}
+  .calc-block h2{font-size:15px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px}
+  .calc-block h2 .n{font-family:var(--mono); font-size:11px; color:var(--brass); font-weight:700}
+  .grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:600px){ .grid2,.grid3{grid-template-columns:minmax(0,1fr)} }
+  .field{display:block; min-width:0}
+  .label{display:block; font-size:12.5px; font-weight:600; color:var(--quiet); margin:0 0 6px}
+  .hint{font-size:12px; color:var(--faint); line-height:1.55; margin-top:6px}
+  .input,.select,.textarea{width:100%; background:var(--fill); border:1px solid transparent; border-radius:var(--rs); color:var(--text); font-size:15px; padding:0 12px; min-height:46px; appearance:none; -webkit-appearance:none; transition:box-shadow .12s, border-color .12s}
+  .input:focus,.select:focus,.textarea:focus{outline:none; border-color:var(--key)}
+  .input::placeholder,.textarea::placeholder{color:var(--faint)}
+  .textarea{padding:11px 12px; min-height:96px; line-height:1.6; resize:vertical; display:block}
+  .select-wrap{position:relative}
+  .select-wrap > svg{position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--quiet)}
+  .select{padding-right:36px; cursor:pointer}
+  .unit-input{display:flex; align-items:stretch}
+  .unit-input .input{border-radius:var(--rs) 0 0 var(--rs)}
+  .unit-input .addon{display:flex; align-items:center; padding:0 12px; min-height:46px; background:var(--fill-2); border-radius:0 var(--rs) var(--rs) 0; font-size:12.5px; font-weight:700; color:var(--quiet); white-space:nowrap}
+  .seg{display:flex; gap:4px; padding:4px; background:var(--fill); border-radius:var(--rs); min-height:50px}
+  .seg button{flex:1 1 0; min-width:0; min-height:42px; border-radius:9px; font-size:13.5px; font-weight:600; color:var(--quiet); padding:0 6px; line-height:1.2; transition:background .15s, color .15s; display:flex; align-items:center; justify-content:center; text-align:center}
+  .seg button[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+  .preset-note{font-size:12.5px; line-height:1.6; color:var(--quiet); background:var(--fill); border-radius:var(--rs); padding:10px 12px}
+  .preset-note b{color:var(--text); font-weight:700}
+  .calc-result{min-width:0}
+  @media (min-width:981px){ .calc-result{position:sticky; top:84px} }
+  .result-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:18px}
+  .result-card .rc-label{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brass)}
+  .big{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .big .num{font-family:var(--serif); font-size:clamp(36px,4.4vw,52px); font-weight:700; letter-spacing:-.02em; line-height:1.05}
+  .big .per{font-size:13px; color:var(--quiet); font-weight:600}
+  .big-sub{font-size:14px; color:var(--quiet); margin-top:-8px}
+  .rec-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .rec{border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:4px}
+  .rec .k{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--quiet)}
+  .rec .v{font-family:var(--serif); font-size:24px; font-weight:700; letter-spacing:-.015em; line-height:1.15}
+  .rec .s{font-size:12px; color:var(--quiet)}
+  .breakdown{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+  .brow{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px}
+  .brow .k{color:var(--quiet)}
+  .brow .k small{display:block; font-size:11.5px; color:var(--faint)}
+  .brow .v{font-weight:700; white-space:nowrap}
+  .brow.total .k{color:var(--text); font-weight:700}
+  .brow.total .v{font-size:16px}
+  .brow.sub{background:transparent; font-weight:600}
+  .calc-note{font-size:12px; line-height:1.65; color:var(--quiet)}
+  .calc-note a{color:var(--accent); text-underline-offset:3px}
+
+  /* ── footer ──────────────────────────────── */
+  .foot{margin-top:72px; border-top:1px solid var(--line)}
+  .foot-in{max-width:1200px; margin:0 auto; padding:30px 22px calc(34px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:16px}
+  @media (max-width:640px){ .foot-in{padding-left:14px; padding-right:14px} }
+  .foot-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .foot-brand{display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:.12em}
+  .foot-links{display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--quiet)}
+  .foot-links a{text-decoration:none; color:var(--quiet)}
+  .foot-links a:hover{color:var(--text); text-decoration:underline; text-underline-offset:3px}
+  .foot-disc{font-size:12.5px; line-height:1.7; color:var(--faint); max-width:820px}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="index.html" data-i18n-aria="nav.homeAria" aria-label="Soban Partners home">
+      <span class="logo-mark" aria-hidden="true">SP</span>
+      <span class="brand-name" data-i18n="brandName">SOBAN PARTNERS</span>
+    </a>
+    <nav class="nav" data-i18n-aria="nav.aria" aria-label="Main menu">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="index.html#checker" data-i18n="nav.checker">Label Check</a>
+      <a href="tariff.html" aria-current="page" data-i18n="nav.tariff">Duty Calculator</a>
+      <a href="index.html#plans" data-i18n="nav.plans">Plans</a>
+      <a href="qna.html" data-i18n="nav.qna">Q&amp;A</a>
+    </nav>
+    <div class="top-actions">
+      <div class="lang-wrap">
+        <select class="lang-select" id="langSelect" data-i18n-aria="langAria" aria-label="Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <header class="page-head">
+    <span class="eyebrow" data-i18n="t.head.eyebrow">관세·수입원가 · Landed cost</span>
+    <h1 data-i18n="t.head.title">미국 도착원가와 권장 판매가를 한 번에</h1>
+    <p class="lead" data-i18n="t.head.lead">한국 식품 대표 품목의 HTS·관세율 예시로 FOB 단가부터 미국 도착원가, 권장 도매·소매가까지 계산합니다.</p>
+    <p class="updated" data-i18n="t.head.updated">예시 세율 기준일 2026-12-20 · 실제 분류·세율은 관세사와 CBP에서 확인하세요</p>
+  </header>
+
+  <section aria-labelledby="presetsLabel">
+    <span class="label" id="presetsLabel" data-i18n="t.presets.label">대표 품목 프리셋</span>
+    <div class="presets" id="presetList" role="group" aria-labelledby="presetsLabel">
+        <button type="button" class="preset" data-preset="tteok" data-hts="1904.90.01" data-mfn="14" data-addl="0" aria-pressed="true">
+          <b data-i18n="p.tteok.name">떡볶이 (상온 떡)</b>
+          <small>1904.90.01</small>
+        </button>
+        <button type="button" class="preset" data-preset="kimchi" data-hts="2005.99.97" data-mfn="11.2" data-addl="1.3" aria-pressed="false">
+          <b data-i18n="p.kimchi.name">김치</b>
+          <small>2005.99.97</small>
+        </button>
+        <button type="button" class="preset" data-preset="gim" data-hts="2008.99.91" data-mfn="6" data-addl="0" aria-pressed="false">
+          <b data-i18n="p.gim.name">조미김</b>
+          <small>2008.99.91</small>
+        </button>
+        <button type="button" class="preset" data-preset="eomuk" data-hts="1604.20.20" data-mfn="0" data-addl="12.5" aria-pressed="false">
+          <b data-i18n="p.eomuk.name">어묵</b>
+          <small>1604.20.20</small>
+        </button>
+        <button type="button" class="preset" data-preset="sauce" data-hts="2103.90.90" data-mfn="6.4" data-addl="6.1" aria-pressed="false">
+          <b data-i18n="p.sauce.name">소스류 (고추장 등)</b>
+          <small>2103.90.90</small>
+        </button>
+    </div>
+    <p class="preset-note" id="presetNote" data-i18n="note.tteok"></p>
+  </section>
+
+  <div class="calc" style="margin-top:20px">
+    <form class="calc-form" id="calcForm" autocomplete="off" novalidate>
+      <section class="calc-block">
+        <h2><span class="n">01</span><span data-i18n="t.blk1.title">품목 · 세율</span></h2>
+        <div class="grid2">
+          <label class="field">
+            <span class="label" data-i18n="t.f.hts">HTS 코드 (예시)</span>
+            <input class="input" id="hts" type="text" inputmode="decimal" value="1904.90.01">
+          </label>
+          <div class="field" aria-hidden="true"></div>
+          <label class="field">
+            <span class="label" data-i18n="t.f.mfn">기본 관세율 MFN (%)</span>
+            <input class="input" id="mfn" type="number" inputmode="decimal" min="0" step="any" value="14">
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.addl">추가관세율 (%)</span>
+            <input class="input" id="addl" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </label>
+        </div>
+        <p class="hint" data-i18n="t.f.addlHint">한국산 Section 301 보충 등 Chapter 99 추가관세. 2026-12 기준 한국산 식품 대부분은 합계 12.5%로 보충되며, 조미김(2008.99.91) 등은 제외됩니다.</p>
+      </section>
+
+      <section class="calc-block">
+        <h2><span class="n">02</span><span data-i18n="t.blk2.title">물량 · 가격</span></h2>
+        <div class="grid2">
+          <label class="field">
+            <span class="label" data-i18n="t.f.fob">FOB 단가 (USD / 개)</span>
+            <div class="unit-input"><input class="input" id="fob" type="number" inputmode="decimal" min="0" step="any" value="3.2"><span class="addon">USD</span></div>
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.qty">수량 (개)</span>
+            <input class="input" id="qty" type="number" inputmode="decimal" min="0" step="any" value="5000">
+          </label>
+        </div>
+      </section>
+
+      <section class="calc-block">
+        <h2><span class="n">03</span><span data-i18n="t.blk3.title">운송 · 통관 비용</span></h2>
+        <div class="field">
+          <span class="label" data-i18n="t.f.mode">운송 수단</span>
+          <div class="seg" id="segMode" role="group" data-i18n-aria="t.f.mode" aria-label="운송 수단" data-value="ocean">
+            <button type="button" data-value="ocean" aria-pressed="true" data-i18n="t.mode.ocean">해상 (HMF 적용)</button>
+            <button type="button" data-value="air" aria-pressed="false" data-i18n="t.mode.air">항공 (HMF 없음)</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            <span class="label" data-i18n="t.f.freight">국제 운임 (USD, 총액)</span>
+            <input class="input" id="freight" type="number" inputmode="decimal" min="0" step="any" value="850">
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.ins">보험료율 (%)</span>
+            <input class="input" id="ins" type="number" inputmode="decimal" min="0" step="any" value="0.5">
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.broker">통관수수료 (USD / 건)</span>
+            <input class="input" id="broker" type="number" inputmode="decimal" min="0" step="any" value="150">
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.inland">미국 내륙운송 (USD, 총액)</span>
+            <input class="input" id="inland" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </label>
+        </div>
+        <label class="field">
+          <span class="label" data-i18n="t.f.fx">참고 환율 (KRW / USD)</span>
+          <input class="input" id="fx" type="number" inputmode="decimal" min="0" step="any" value="1345">
+        </label>
+        <p class="hint" data-i18n="t.f.fxHint">2026-12 기준 참고 환율입니다. 직접 수정할 수 있습니다.</p>
+      </section>
+
+      <section class="calc-block">
+        <h2><span class="n">04</span><span data-i18n="t.blk4.title">마진 설정</span></h2>
+        <div class="grid2">
+          <label class="field">
+            <span class="label" data-i18n="t.f.wm">도매 마진율 (%)</span>
+            <input class="input" id="wm" type="number" inputmode="decimal" min="0" max="95" step="any" value="30">
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="t.f.rm">소매 마진율 (%)</span>
+            <input class="input" id="rm" type="number" inputmode="decimal" min="0" max="95" step="any" value="35">
+          </label>
+        </div>
+        <p class="hint" data-i18n="t.f.marginHint">권장 도매가 = 도착원가 ÷ (1 − 도매 마진), 권장 소매가 = 도매가 ÷ (1 − 소매 마진)</p>
+      </section>
+    </form>
+
+    <aside class="calc-result" aria-live="polite">
+      <div class="result-card">
+        <div>
+          <div class="rc-label" data-i18n="t.res.label">단위당 미국 도착원가 · Landed cost</div>
+          <div class="big"><span class="num" id="outUnit">—</span><span class="per" data-i18n="t.res.per">/ 개 · USD</span></div>
+          <p class="big-sub" id="outKrw"></p>
+        </div>
+        <div class="rec-grid">
+          <div class="rec"><span class="k" data-i18n="t.res.wholesale">권장 도매가</span><span class="v" id="outWholesale">—</span><span class="s" data-i18n="t.res.perUnit">/ 개</span></div>
+          <div class="rec"><span class="k" data-i18n="t.res.retail">권장 소매가</span><span class="v" id="outRetail">—</span><span class="s" data-i18n="t.res.perUnit">/ 개</span></div>
+        </div>
+        <p class="calc-note" id="outRatio"></p>
+
+        <div class="breakdown">
+          <div class="brow"><span class="k" data-i18n="t.b.fob">FOB 합계</span><span class="v" id="bdFob">—</span></div>
+          <div class="brow"><span class="k" data-i18n="t.b.freight">국제운임</span><span class="v" id="bdFreight">—</span></div>
+          <div class="brow"><span class="k" data-i18n="t.b.ins">보험료</span><span class="v" id="bdIns">—</span></div>
+          <div class="brow sub"><span class="k" data-i18n="t.b.cif">과세가격 (CIF)</span><span class="v" id="bdCif">—</span></div>
+          <div class="brow"><span class="k"><span data-i18n="t.b.duty">관세</span><small id="bdDutySub"></small></span><span class="v" id="bdDuty">—</span></div>
+          <div class="brow"><span class="k"><span data-i18n="t.b.mpf">MPF (상품처리수수료)</span><small data-i18n="t.b.mpfSub">0.3464% · 건당 $34.58~$670.86 (FY2027)</small></span><span class="v" id="bdMpf">—</span></div>
+          <div class="brow"><span class="k"><span data-i18n="t.b.hmf">HMF (항만유지수수료)</span><small data-i18n="t.b.hmfSub">0.125% · 해상운송만 적용</small></span><span class="v" id="bdHmf">—</span></div>
+          <div class="brow"><span class="k" data-i18n="t.b.broker">통관수수료</span><span class="v" id="bdBroker">—</span></div>
+          <div class="brow"><span class="k" data-i18n="t.b.inland">미국 내륙운송</span><span class="v" id="bdInland">—</span></div>
+          <div class="brow total"><span class="k" data-i18n="t.b.total">총 도착원가</span><span class="v" id="bdTotal">—</span></div>
+        </div>
+
+        <div class="calc-note">
+          <p><strong data-i18n="t.note.title">계산 기준과 한계</strong></p>
+          <p data-i18n="t.note.body">관세는 과세가격(CIF)에 기본 관세율과 추가관세율을 합한 세율을 곱해 계산합니다. MPF는 0.3464%(건당 최소 $34.58, 최대 $670.86, FY2027)로 한도를 적용하고, HMF 0.125%는 해상운송에만 반영합니다. 실제 세율은 품목 분류(HTS), 원산지, 한미 FTA 적용 여부, Chapter 99 추가관세(301조·232조 등)에 따라 달라지므로 USITC HTS와 관세사·CBP 확인이 필요합니다. 주(州) 판매세, FDA 시설등록·FSVP 비용, 창고비는 포함하지 않습니다.</p>
+          <p style="margin-top:8px"><a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">USITC HTS</a> · <a href="https://www.cbp.gov/trade/basic-import-export/user-fee-table" target="_blank" rel="noopener noreferrer">CBP User Fee Table</a> · <a href="https://www.ecfr.gov/current/title-19/chapter-I/part-24/subpart-C/section-24.23" target="_blank" rel="noopener noreferrer">19 CFR 24.23</a> · <a href="https://www.ecfr.gov/current/title-19/chapter-I/part-24/subpart-C/section-24.24" target="_blank" rel="noopener noreferrer">19 CFR 24.24</a> · <a href="https://rulings.cbp.gov/ruling/N350768" target="_blank" rel="noopener noreferrer">CBP ruling N350768</a></p>
+          <p style="margin-top:8px" data-i18n="t.disclaimer">이 계산기는 참고용 예시이며 법적·세무적 자문이 아닙니다. 최종 관세와 통관 비용은 관세사 및 CBP 결정에 따릅니다.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="logo-mark" aria-hidden="true">SP</span><span>SOBAN PARTNERS</span></div>
+      <div class="foot-links">
+        <span>© 2026 Soban Partners</span>
+        <a href="terms.html" data-i18n="foot.terms">이용약관·환불정책</a>
+        <a href="mailto:info@sobanpartners.com">info@sobanpartners.com</a>
+        <span>KakaoTalk: SOBAN</span>
+      </div>
+    </div>
+    <p class="foot-disc" data-i18n="site.footDisc">소반 파트너스의 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다.</p>
+  </div>
+</footer>
+<script>window.SOBAN_PAGE_I18N = {"ko": {"brandName": "SOBAN PARTNERS 소반 파트너스", "nav.aria": "주 메뉴", "nav.home": "홈", "nav.checker": "라벨 점검기", "nav.tariff": "관세 계산기", "nav.plans": "이용 방법", "nav.qna": "Q&A", "nav.homeAria": "소반 파트너스 홈", "site.footDisc": "소반 파트너스의 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다.", "foot.terms": "이용약관·환불정책", "langAria": "언어 선택", "docTitle": "관세·수입원가 계산기 — Soban Partners", "t.head.eyebrow": "관세·수입원가 · Landed cost", "t.head.title": "미국 도착원가와 권장 판매가를 한 번에", "t.head.lead": "한국 식품 대표 품목의 HTS·관세율 예시로 FOB 단가부터 미국 도착원가, 권장 도매·소매가까지 계산합니다.", "t.head.updated": "예시 세율 기준일 2026-12-20 · 실제 분류·세율은 관세사와 CBP에서 확인하세요", "t.presets.label": "대표 품목 프리셋", "p.tteok.name": "떡볶이 (상온 떡)", "p.kimchi.name": "김치", "p.gim.name": "조미김", "p.eomuk.name": "어묵", "p.sauce.name": "소스류 (고추장 등)", "note.tteok": "곡물 조제품(상온 떡) · MFN 14% · 한미 FTA를 적용하면 301조 보충으로 합계 12.5%", "note.kimchi": "비냉동 절임 채소 · MFN 11.2% + 301조 보충 1.3% = 합계 12.5%", "note.gim": "볶음·조미 김 · MFN 6% · 301조 제외 품목(한미 FTA 적용 시 0%)", "note.eomuk": "어육 케이크(어묵, 밀폐용기) · MFN 무관세 + 301조 보충 12.5%", "note.sauce": "고추장·소스류 · MFN 6.4% + 301조 보충 6.1% = 합계 12.5%", "t.blk1.title": "품목 · 세율", "t.f.hts": "HTS 코드 (예시)", "t.f.mfn": "기본 관세율 MFN (%)", "t.f.addl": "추가관세율 (%)", "t.f.addlHint": "한국산 Section 301 보충 등 Chapter 99 추가관세. 2026-12 기준 한국산 식품 대부분은 합계 12.5%로 보충되며, 조미김(2008.99.91) 등은 제외됩니다.", "t.blk2.title": "물량 · 가격", "t.f.fob": "FOB 단가 (USD / 개)", "t.f.qty": "수량 (개)", "t.blk3.title": "운송 · 통관 비용", "t.f.mode": "운송 수단", "t.mode.ocean": "해상 (HMF 적용)", "t.mode.air": "항공 (HMF 없음)", "t.f.freight": "국제 운임 (USD, 총액)", "t.f.ins": "보험료율 (%)", "t.f.broker": "통관수수료 (USD / 건)", "t.f.inland": "미국 내륙운송 (USD, 총액)", "t.f.fx": "참고 환율 (KRW / USD)", "t.f.fxHint": "2026-12 기준 참고 환율입니다. 직접 수정할 수 있습니다.", "t.blk4.title": "마진 설정", "t.f.wm": "도매 마진율 (%)", "t.f.rm": "소매 마진율 (%)", "t.f.marginHint": "권장 도매가 = 도착원가 ÷ (1 − 도매 마진), 권장 소매가 = 도매가 ÷ (1 − 소매 마진)", "t.res.label": "단위당 미국 도착원가 · Landed cost", "t.res.per": "/ 개 · USD", "t.res.krw": "약 ₩{v} / 개 (환율 {fx})", "t.res.wholesale": "권장 도매가", "t.res.retail": "권장 소매가", "t.res.perUnit": "/ 개", "t.res.ratio": "FOB 대비 {x}배 · 총 도착원가 ${t}", "t.b.fob": "FOB 합계", "t.b.freight": "국제운임", "t.b.ins": "보험료", "t.b.cif": "과세가격 (CIF)", "t.b.duty": "관세", "t.b.dutySub": "과세가격 × (MFN {m}% + 추가 {a}%)", "t.b.mpf": "MPF (상품처리수수료)", "t.b.mpfSub": "0.3464% · 건당 $34.58~$670.86 (FY2027)", "t.b.hmf": "HMF (항만유지수수료)", "t.b.hmfSub": "0.125% · 해상운송만 적용", "t.b.broker": "통관수수료", "t.b.inland": "미국 내륙운송", "t.b.total": "총 도착원가", "t.note.title": "계산 기준과 한계", "t.note.body": "관세는 과세가격(CIF)에 기본 관세율과 추가관세율을 합한 세율을 곱해 계산합니다. MPF는 0.3464%(건당 최소 $34.58, 최대 $670.86, FY2027)로 한도를 적용하고, HMF 0.125%는 해상운송에만 반영합니다. 실제 세율은 품목 분류(HTS), 원산지, 한미 FTA 적용 여부, Chapter 99 추가관세(301조·232조 등)에 따라 달라지므로 USITC HTS와 관세사·CBP 확인이 필요합니다. 주(州) 판매세, FDA 시설등록·FSVP 비용, 창고비는 포함하지 않습니다.", "t.note.links": "참고 원문: USITC HTS · CBP User Fee Table · 19 CFR 24.23 · 19 CFR 24.24 · CBP ruling N350768 (김치 분류)", "t.disclaimer": "이 계산기는 참고용 예시이며 법적·세무적 자문이 아닙니다. 최종 관세와 통관 비용은 관세사 및 CBP 결정에 따릅니다."}, "en": {"brandName": "SOBAN PARTNERS", "nav.aria": "Main menu", "nav.home": "Home", "nav.checker": "Label Check", "nav.tariff": "Duty Calculator", "nav.plans": "Plans", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners home", "site.footDisc": "Soban Partners app results and review comments are general information and preliminary opinions, not legal advice, FDA or USDA approval, or a guarantee of compliance.", "foot.terms": "Terms & refund policy", "langAria": "Select language", "docTitle": "Duty & Landed Cost Calculator — Soban Partners", "t.head.eyebrow": "Duty · landed cost", "t.head.title": "US landed cost and suggested prices in one view", "t.head.lead": "Use example HTS codes and duty rates for representative Korean foods to calculate landed cost to the US and suggested wholesale and retail prices from an FOB unit price.", "t.head.updated": "Example rates as of 2026-12-20 · Confirm classification and rates with a customs broker and CBP", "t.presets.label": "Representative product presets", "p.tteok.name": "Tteokbokki (shelf-stable rice cake)", "p.kimchi.name": "Kimchi", "p.gim.name": "Seasoned seaweed", "p.eomuk.name": "Fish cake", "p.sauce.name": "Sauces (gochujang etc.)", "note.tteok": "Prepared cereal food (shelf-stable rice cake) · MFN 14% · with KORUS, the Section 301 top-up makes 12.5%", "note.kimchi": "Prepared vegetables, not frozen · MFN 11.2% + Section 301 top-up 1.3% = 12.5% total", "note.gim": "Roasted or seasoned seaweed · MFN 6% · exempt from Section 301 (0% with KORUS)", "note.eomuk": "Fish cakes (airtight container) · MFN free + Section 301 top-up 12.5%", "note.sauce": "Gochujang and other sauces · MFN 6.4% + Section 301 top-up 6.1% = 12.5% total", "t.blk1.title": "Product · duty rate", "t.f.hts": "HTS code (example)", "t.f.mfn": "Base duty rate, MFN (%)", "t.f.addl": "Additional duty rate (%)", "t.f.addlHint": "Chapter 99 additional duties such as the Section 301 top-up for Korea. As of 2026-12 most Korean food is brought up to 12.5% in total; seasoned seaweed (2008.99.91) is exempt.", "t.blk2.title": "Volume · price", "t.f.fob": "FOB unit price (USD / unit)", "t.f.qty": "Quantity (units)", "t.blk3.title": "Freight · customs costs", "t.f.mode": "Shipping mode", "t.mode.ocean": "Ocean (HMF applies)", "t.mode.air": "Air (no HMF)", "t.f.freight": "International freight (USD, total)", "t.f.ins": "Insurance rate (%)", "t.f.broker": "Customs broker fee (USD / entry)", "t.f.inland": "US inland transport (USD, total)", "t.f.fx": "Reference FX rate (KRW / USD)", "t.f.fxHint": "Reference rate as of 2026-12. You can edit it.", "t.blk4.title": "Margin settings", "t.f.wm": "Wholesale margin (%)", "t.f.rm": "Retail margin (%)", "t.f.marginHint": "Suggested wholesale = landed cost ÷ (1 − wholesale margin); suggested retail = wholesale ÷ (1 − retail margin)", "t.res.label": "Landed cost per unit (USD)", "t.res.per": "/ unit · USD", "t.res.krw": "about ₩{v} / unit (FX {fx})", "t.res.wholesale": "Suggested wholesale", "t.res.retail": "Suggested retail", "t.res.perUnit": "/ unit", "t.res.ratio": "{x}× FOB · total landed cost ${t}", "t.b.fob": "FOB total", "t.b.freight": "International freight", "t.b.ins": "Insurance", "t.b.cif": "Customs value (CIF)", "t.b.duty": "Duty", "t.b.dutySub": "CIF × (MFN {m}% + additional {a}%)", "t.b.mpf": "MPF (merchandise processing fee)", "t.b.mpfSub": "0.3464% · $34.58–$670.86 per entry (FY2027)", "t.b.hmf": "HMF (harbor maintenance fee)", "t.b.hmfSub": "0.125% · ocean shipments only", "t.b.broker": "Customs broker fee", "t.b.inland": "US inland transport", "t.b.total": "Total landed cost", "t.note.title": "How it is calculated, and its limits", "t.note.body": "Duty is the customs value (CIF) multiplied by the base MFN rate plus the additional rate. MPF is 0.3464% with a $34.58 minimum and $670.86 maximum per entry (FY2027); HMF of 0.125% is applied to ocean freight only. Actual rates depend on HTS classification, origin, KORUS eligibility and Chapter 99 additional duties (Section 301, 232, etc.), so confirm with USITC HTS, a customs broker and CBP. State sales tax, FDA facility registration or FSVP costs and warehousing are not included.", "t.note.links": "Sources: USITC HTS · CBP User Fee Table · 19 CFR 24.23 · 19 CFR 24.24 · CBP ruling N350768 (kimchi)", "t.disclaimer": "This calculator is a reference example, not legal or tax advice. Final duties and entry costs follow the customs broker and CBP determination."}, "ja": {"brandName": "SOBAN PARTNERS", "nav.aria": "メインメニュー", "nav.home": "ホーム", "nav.checker": "ラベル点検", "nav.tariff": "関税計算", "nav.plans": "利用方法", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners ホーム", "site.footDisc": "Soban Partners のアプリ結果とレビューは一般情報・予備的意見であり、法的助言、FDA・USDAの承認、適合の保証ではありません。", "foot.terms": "利用規約・返金ポリシー", "langAria": "言語選択", "docTitle": "関税・着地原価計算 — Soban Partners", "t.head.eyebrow": "関税・着地原価 · Landed cost", "t.head.title": "米国着地原価と推奨販売価格をひと目で", "t.head.lead": "韓国食品の代表品目のHTSコード・関税率例を使って、FOB単価から米国着地原価、推奨卸価格・小売価格まで計算します。", "t.head.updated": "税率例の基準日 2026-12-20 · 実際の分類・税率は通関士とCBPで確認してください", "t.presets.label": "代表品目プリセット", "p.tteok.name": "トッポッキ（常温餅）", "p.kimchi.name": "キムチ", "p.gim.name": "味付け海苔", "p.eomuk.name": "練り物（オムク）", "p.sauce.name": "ソース類（コチュジャンなど）", "note.tteok": "穀物調製品（常温餅）· MFN 14% · 韓米FTA適用時は301条措置の補充で合計12.5%", "note.kimchi": "冷凍しない塩漬け野菜 · MFN 11.2% ＋ 301条補充 1.3% ＝ 合計12.5%", "note.gim": "焼き・味付け海苔 · MFN 6% · 301条の除外品目（韓米FTA適用時は0%）", "note.eomuk": "魚肉ケーキ（密閉容器）· MFN 無税 ＋ 301条補充 12.5%", "note.sauce": "コチュジャン・ソース類 · MFN 6.4% ＋ 301条補充 6.1% ＝ 合計12.5%", "t.blk1.title": "品目・税率", "t.f.hts": "HTSコード（例）", "t.f.mfn": "基本関税率 MFN（%）", "t.f.addl": "追加関税率（%）", "t.f.addlHint": "韓国産のSection 301補充などChapter 99の追加関税。2026-12時点で韓国産食品の多くは合計12.5%に引き上げられ、味付け海苔（2008.99.91）などは除外されます。", "t.blk2.title": "数量・価格", "t.f.fob": "FOB単価（USD / 個）", "t.f.qty": "数量（個）", "t.blk3.title": "輸送・通関費用", "t.f.mode": "輸送手段", "t.mode.ocean": "海上（HMF適用）", "t.mode.air": "航空（HMFなし）", "t.f.freight": "国際運賃（USD、総額）", "t.f.ins": "保険料率（%）", "t.f.broker": "通関手数料（USD / 件）", "t.f.inland": "米国内陸輸送（USD、総額）", "t.f.fx": "参考為替レート（KRW / USD）", "t.f.fxHint": "2026-12時点の参考レートです。変更できます。", "t.blk4.title": "マージン設定", "t.f.wm": "卸マージン率（%）", "t.f.rm": "小売マージン率（%）", "t.f.marginHint": "推奨卸価格 ＝ 着地原価 ÷（1 − 卸マージン）、推奨小売価格 ＝ 卸価格 ÷（1 − 小売マージン）", "t.res.label": "1個あたり米国着地原価 · Landed cost", "t.res.per": "/ 個 · USD", "t.res.krw": "約 ₩{v} / 個（為替 {fx}）", "t.res.wholesale": "推奨卸価格", "t.res.retail": "推奨小売価格", "t.res.perUnit": "/ 個", "t.res.ratio": "FOBの{x}倍 · 総着地原価 ${t}", "t.b.fob": "FOB合計", "t.b.freight": "国際運賃", "t.b.ins": "保険料", "t.b.cif": "課税価格（CIF）", "t.b.duty": "関税", "t.b.dutySub": "課税価格 ×（MFN {m}% ＋ 追加 {a}%）", "t.b.mpf": "MPF（商品処理手数料）", "t.b.mpfSub": "0.3464% · 1件 $34.58〜$670.86（FY2027）", "t.b.hmf": "HMF（港湾維持手数料）", "t.b.hmfSub": "0.125% · 海上輸送のみ", "t.b.broker": "通関手数料", "t.b.inland": "米国内陸輸送", "t.b.total": "総着地原価", "t.note.title": "計算の前提と限界", "t.note.body": "関税は課税価格（CIF）に基本関税率と追加関税率を合計した税率を掛けて計算します。MPFは0.3464%（1件あたり最低$34.58、最高$670.86、FY2027）の上限・下限を適用し、HMF 0.125%は海上輸送のみに反映します。実際の税率は品目分類（HTS）、原産地、韓米FTAの適用、Chapter 99の追加関税（301条・232条など）によって変わるため、USITC HTSと通関士・CBPへの確認が必要です。州の売上税、FDA施設登録・FSVP費用、倉庫費は含みません。", "t.note.links": "参考原典: USITC HTS · CBP User Fee Table · 19 CFR 24.23 · 19 CFR 24.24 · CBP ruling N350768（キムチ分類）", "t.disclaimer": "この計算機は参考例であり、法的・税務的な助言ではありません。最終的な関税と通関費用は通関士およびCBPの判断によります。"}, "zh": {"brandName": "SOBAN PARTNERS", "nav.aria": "主菜单", "nav.home": "首页", "nav.checker": "标签检查", "nav.tariff": "关税计算", "nav.plans": "使用方案", "nav.qna": "Q&A", "nav.homeAria": "Soban Partners 首页", "site.footDisc": "Soban Partners 的工具结果和审核意见为一般信息和初步意见，不构成法律意见、FDA或USDA批准或合规保证。", "foot.terms": "条款与退款政策", "langAria": "选择语言", "docTitle": "关税·到岸成本计算器 — Soban Partners", "t.head.eyebrow": "关税·到岸成本 · Landed cost", "t.head.title": "美国到岸成本与建议售价，一屏算清", "t.head.lead": "使用韩国食品代表品类的HTS代码与关税税率示例，从FOB单价计算美国到岸成本及建议批发价、零售价。", "t.head.updated": "示例税率基准日 2026-12-20 · 实际归类与税率请与报关行和CBP确认", "t.presets.label": "代表品类预设", "p.tteok.name": "炒年糕（常温年糕）", "p.kimchi.name": "泡菜", "p.gim.name": "调味紫菜", "p.eomuk.name": "鱼饼", "p.sauce.name": "酱料类（辣椒酱等）", "note.tteok": "谷物制品（常温年糕）· MFN 14% · 适用韩美FTA时因301条补足合计12.5%", "note.kimchi": "非冷冻腌制蔬菜 · MFN 11.2% ＋ 301条补足 1.3% ＝ 合计12.5%", "note.gim": "烤制·调味紫菜 · MFN 6% · 301条除外品类（适用韩美FTA时为0%）", "note.eomuk": "鱼糜糕（密封容器）· MFN 免税 ＋ 301条补足 12.5%", "note.sauce": "辣椒酱·酱料类 · MFN 6.4% ＋ 301条补足 6.1% ＝ 合计12.5%", "t.blk1.title": "品类 · 税率", "t.f.hts": "HTS 编码（示例）", "t.f.mfn": "基础关税率 MFN（%）", "t.f.addl": "附加关税率（%）", "t.f.addlHint": "韩国产 Section 301 补足等 Chapter 99 附加关税。截至2026-12，多数韩国食品合计补足至12.5%，调味紫菜（2008.99.91）等除外。", "t.blk2.title": "数量 · 价格", "t.f.fob": "FOB 单价（USD / 件）", "t.f.qty": "数量（件）", "t.blk3.title": "运输 · 清关费用", "t.f.mode": "运输方式", "t.mode.ocean": "海运（适用HMF）", "t.mode.air": "空运（无HMF）", "t.f.freight": "国际运费（USD，总额）", "t.f.ins": "保险费率（%）", "t.f.broker": "清关代理费（USD / 票）", "t.f.inland": "美国内陆运输（USD，总额）", "t.f.fx": "参考汇率（KRW / USD）", "t.f.fxHint": "2026-12 参考汇率，可自行修改。", "t.blk4.title": "利润率设置", "t.f.wm": "批发利润率（%）", "t.f.rm": "零售利润率（%）", "t.f.marginHint": "建议批发价 ＝ 到岸成本 ÷（1 − 批发利润率），建议零售价 ＝ 批发价 ÷（1 − 零售利润率）", "t.res.label": "单件美国到岸成本 · Landed cost", "t.res.per": "/ 件 · USD", "t.res.krw": "约 ₩{v} / 件（汇率 {fx}）", "t.res.wholesale": "建议批发价", "t.res.retail": "建议零售价", "t.res.perUnit": "/ 件", "t.res.ratio": "FOB的{x}倍 · 总到岸成本 ${t}", "t.b.fob": "FOB 合计", "t.b.freight": "国际运费", "t.b.ins": "保险费", "t.b.cif": "完税价格（CIF）", "t.b.duty": "关税", "t.b.dutySub": "CIF ×（MFN {m}% ＋ 附加 {a}%）", "t.b.mpf": "MPF（商品处理费）", "t.b.mpfSub": "0.3464% · 每票 $34.58~$670.86（FY2027）", "t.b.hmf": "HMF（港口维护费）", "t.b.hmfSub": "0.125% · 仅海运", "t.b.broker": "清关代理费", "t.b.inland": "美国内陆运输", "t.b.total": "总到岸成本", "t.note.title": "计算依据与局限", "t.note.body": "关税按完税价格（CIF）乘以基础关税率与附加关税率之和计算。MPF 为 0.3464%（每票最低 $34.58、最高 $670.86，FY2027），HMF 0.125% 仅计入海运。实际税率取决于商品归类（HTS）、原产地、韩美FTA适用情况以及 Chapter 99 附加关税（301条、232条等），请以 USITC HTS、报关行和CBP的确认结果为准。不含州销售税、FDA设施注册与FSVP费用及仓储费。", "t.note.links": "参考原文: USITC HTS · CBP User Fee Table · 19 CFR 24.23 · 19 CFR 24.24 · CBP ruling N350768（泡菜归类）", "t.disclaimer": "本计算器仅供示例参考，不构成法律或税务意见。最终关税与清关费用以报关行及CBP的认定为准。"}};</script>
+<script>
+(function(){
+  'use strict';
+  var LANGS = ['ko','en','ja','zh'];
+  var LANG = 'ko';
+  var I18N = window.SOBAN_PAGE_I18N || {};
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function T(key, p){
+    var d = (I18N[LANG] && Object.prototype.hasOwnProperty.call(I18N[LANG], key)) ? I18N[LANG][key] : (I18N.ko ? I18N.ko[key] : '');
+    if (typeof d === 'function') return d(p || {});
+    return d == null ? '' : d;
+  }
+  function applyI18n(){
+    document.documentElement.lang = LANG;
+    var dt = I18N[LANG] && I18N[LANG].docTitle ? I18N[LANG].docTitle : (I18N.ko ? I18N.ko.docTitle : document.title);
+    document.title = dt;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i=0;i<nodes.length;i++){ var k=nodes[i].getAttribute('data-i18n'); if (k) nodes[i].textContent = T(k); }
+    var hnodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j=0;j<hnodes.length;j++){ var hk=hnodes[j].getAttribute('data-i18n-html'); if (hk) hnodes[j].innerHTML = T(hk); }
+    var pnodes = document.querySelectorAll('[data-i18n-ph]');
+    for (var a=0;a<pnodes.length;a++){ pnodes[a].setAttribute('placeholder', T(pnodes[a].getAttribute('data-i18n-ph'))); }
+    var anodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var b=0;b<anodes.length;b++){ anodes[b].setAttribute('aria-label', T(anodes[b].getAttribute('data-i18n-aria'))); }
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.value = LANG;
+    try{ document.dispatchEvent(new CustomEvent('soban:lang', { detail:{ lang: LANG } })); }catch(e){}
+  }
+  function setLanguage(lang, persist){
+    if (LANGS.indexOf(lang) === -1) lang = 'ko';
+    LANG = lang;
+    if (persist !== false) lsSet('soban_lang', lang);
+    applyI18n();
+  }
+  window.sobanT = T;
+  window.sobanLang = function(){ return LANG; };
+  window.sobanSetLanguage = setLanguage;
+  function init(){
+    var ql = '';
+    try{ ql = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); }catch(e){}
+    var saved = lsGet('soban_lang');
+    if (LANGS.indexOf(ql) !== -1){ LANG = ql; lsSet('soban_lang', ql); }
+    else if (LANGS.indexOf(saved) !== -1){ LANG = saved; }
+    else { LANG = 'ko'; }
+    applyI18n();
+    var sel = document.getElementById('langSelect');
+    if (sel) sel.addEventListener('change', function(){ setLanguage(this.value, true); });
+    var top = document.getElementById('topbar');
+    if (top){
+      var onScroll = function(){ if (window.scrollY > 8) top.classList.add('scrolled'); else top.classList.remove('scrolled'); };
+      window.addEventListener('scroll', onScroll, { passive:true });
+      onScroll();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  function el(id){ return document.getElementById(id); }
+  function num(id, def){ var e = el(id); if (!e) return def; var v = parseFloat(e.value); return isFinite(v) ? v : def; }
+  function usd(v){ return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function T(k, p){
+    var s = window.sobanT ? window.sobanT(k) : k;
+    if (p) Object.keys(p).forEach(function(key){ s = s.split('{' + key + '}').join(p[key]); });
+    return s;
+  }
+  var MPF_RATE = 0.003464, MPF_MIN = 34.58, MPF_MAX = 670.86, HMF_RATE = 0.00125;
+
+  function currentMode(){
+    var seg = el('segMode');
+    return seg && seg.dataset.value === 'air' ? 'air' : 'ocean';
+  }
+  function render(){
+    var fob = Math.max(0, num('fob', 0)), qty = Math.max(0, num('qty', 0));
+    var mfn = Math.max(0, num('mfn', 0)), addl = Math.max(0, num('addl', 0));
+    var freight = Math.max(0, num('freight', 0)), insRate = Math.max(0, num('ins', 0));
+    var broker = Math.max(0, num('broker', 0)), inland = Math.max(0, num('inland', 0));
+    var fx = Math.max(0, num('fx', 0)), wm = Math.min(95, Math.max(0, num('wm', 0))), rm = Math.min(95, Math.max(0, num('rm', 0)));
+    var mode = currentMode();
+
+    var fobTotal = fob * qty;
+    var ins = (fobTotal + freight) * insRate / 100;
+    var cif = fobTotal + freight + ins;
+    var duty = cif * (mfn + addl) / 100;
+    var mpf = Math.min(MPF_MAX, Math.max(MPF_MIN, cif * MPF_RATE));
+    var hmf = mode === 'ocean' ? cif * HMF_RATE : 0;
+    var total = cif + duty + mpf + hmf + broker + inland;
+    var unit = qty > 0 ? total / qty : 0;
+    var wholesale = unit / (1 - wm / 100);
+    var retail = wholesale / (1 - rm / 100);
+
+    el('bdFob').textContent = usd(fobTotal);
+    el('bdFreight').textContent = usd(freight);
+    el('bdIns').textContent = usd(ins);
+    el('bdCif').textContent = usd(cif);
+    el('bdDuty').textContent = usd(duty);
+    el('bdDutySub').textContent = T('t.b.dutySub', { m: String(mfn), a: String(addl) });
+    el('bdMpf').textContent = usd(mpf);
+    el('bdHmf').textContent = usd(hmf);
+    el('bdBroker').textContent = usd(broker);
+    el('bdInland').textContent = usd(inland);
+    el('bdTotal').textContent = usd(total);
+
+    if (qty > 0){
+      el('outUnit').textContent = usd(unit);
+      el('outKrw').textContent = T('t.res.krw', { v: Math.round(unit * fx).toLocaleString('en-US'), fx: fx.toLocaleString('en-US') });
+      el('outWholesale').textContent = usd(wholesale);
+      el('outRetail').textContent = usd(retail);
+      var ratio = fob > 0 ? (unit / fob).toFixed(2) : '—';
+      el('outRatio').textContent = T('t.res.ratio', { x: ratio, t: total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
+    } else {
+      el('outUnit').textContent = '—';
+      el('outKrw').textContent = '';
+      el('outWholesale').textContent = '—';
+      el('outRetail').textContent = '—';
+      el('outRatio').textContent = '';
+    }
+  }
+  var currentPreset = 'tteok';
+  function applyNote(){
+    var n = el('presetNote');
+    if (n) n.textContent = T('note.' + currentPreset);
+  }
+  function bind(){
+    var form = el('calcForm');
+    if (form) form.addEventListener('input', render);
+    var seg = el('segMode');
+    if (seg) seg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-value]') : null;
+      if (!b) return;
+      seg.dataset.value = b.dataset.value;
+      var all = seg.querySelectorAll('button[data-value]');
+      for (var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', all[i].dataset.value === b.dataset.value ? 'true' : 'false');
+      render();
+    });
+    var pl = el('presetList');
+    if (pl) pl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-preset]') : null;
+      if (!b) return;
+      currentPreset = b.dataset.preset;
+      var all = pl.querySelectorAll('button[data-preset]');
+      for (var i=0;i<all.length;i++) all[i].setAttribute('aria-pressed', all[i].dataset.preset === currentPreset ? 'true' : 'false');
+      el('hts').value = b.dataset.hts;
+      el('mfn').value = b.dataset.mfn;
+      el('addl').value = b.dataset.addl;
+      applyNote();
+      render();
+    });
+    document.addEventListener('soban:lang', function(){ applyNote(); render(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ bind(); applyNote(); render(); });
+  else { bind(); applyNote(); render(); }
+})();
+</script>
+</body>
+</html>
