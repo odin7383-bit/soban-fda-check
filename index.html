@@ -531,6 +531,8 @@
   .join-actions .cta{min-height:50px; padding:0 22px; font-size:14.5px}
   .join-mailto{font-size:13px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:3px; min-height:44px; display:inline-flex; align-items:center}
   .join-foot{font-size:12.5px; line-height:1.65; color:var(--quiet)}
+  .join-steps{min-width:0}
+  .join-note{font-size:13px; line-height:1.7; color:var(--quiet); background:var(--fill); border:1px solid var(--line); border-radius:14px; padding:13px 16px; margin-top:16px}
 
   /* ── footer v2 ───────────────────────────── */
   .foot{max-width:none; margin:72px 0 0; padding:0; border-top:1px solid var(--line); font-size:13px; color:var(--quiet); line-height:1.6}
@@ -561,6 +563,7 @@
         <a href="#checker" data-i18n="nav.checker">라벨 점검기</a>
         <a href="tariff.html" data-i18n="nav.tariff">관세 계산기</a>
         <a href="#plans" data-i18n="nav.plans">이용 방법</a>
+        <a href="#join" data-i18n="nav.quote">정밀 검토 문의</a>
         <a href="qna.html" data-i18n="nav.qna">Q&amp;A</a>
       </nav>
       <div class="top-actions">
@@ -594,7 +597,7 @@
         <p class="hero-lead" data-i18n="hero.lead">제품 정보와 레이블 사진을 넣으면 FDA 레이블 규정, 알레르겐, 색소·첨가물, USDA 관할과 퍼밋, 시설등록·FSVP, 주(州) 규제까지 점검합니다. 모든 판정에 근거 조항과 원문 링크가 붙습니다.</p>
         <div class="hero-cta">
           <a class="cta cta-primary" href="#checker"><span data-i18n="hero.cta1">무료 사전 점검하기</span><span aria-hidden="true">→</span></a>
-          <a class="cta cta-ghost" href="#join" data-i18n="hero.cta2">이용 신청하기</a>
+          <a class="cta cta-ghost" href="#join" data-i18n="hero.cta2">정밀 검토 문의</a>
         </div>
         <div class="hero-meta">
           <span data-i18n="hero.meta1">21 CFR · FD&amp;C Act · eCFR 원문 링크</span>
@@ -998,7 +1001,7 @@
             <li data-i18n="plan3.c3">FCE/SID · USDA 퍼밋 대행</li>
             <li data-i18n="plan3.c4">제품별 1:1 검토 미팅</li>
           </ul>
-          <a class="cta cta-light" href="#join" data-i18n="plan3.cta">견적 요청하기</a>
+          <a class="cta cta-light" href="#join" data-i18n="plan3.cta">정밀 검토 견적 요청</a>
         </article>
       </div>
       <p class="plans-note" data-i18n="plans.note">플랜별 세부 범위와 비용은 계약서에서 확정합니다. 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다. 최종 책임은 수입자와 제조사에 있습니다.</p>
@@ -1006,20 +1009,23 @@
 
     <!-- JOIN -->
     <section class="sec join" id="join" aria-labelledby="joinTitle">
-      <span class="sec-eyebrow" data-i18n="join.eyebrow">이용 신청 · Join</span>
-      <h2 class="sec-title" id="joinTitle" data-i18n="join.title">신청부터 이용까지, 필요하면 사흘이면 충분합니다</h2>
-      <p class="sec-lead" data-i18n="join.lead">셀프 서비스는 결제 즉시 시작하고, 정밀 검토·계약 결제는 아래 양식으로 신청해 주세요.</p>
+      <span class="sec-eyebrow" data-i18n="join.eyebrow">정밀 검토 · 맞춤 견적</span>
+      <h2 class="sec-title" id="joinTitle" data-i18n="join.title">레이블 수정·퍼밋 대행, 건별 견적을 요청하세요</h2>
+      <p class="sec-lead" data-i18n="join.lead">규제 전문가가 제품별로 레이블과 서류를 직접 손보는 정밀 검토 전용 창구입니다. 아래 양식으로 제품과 요청 범위를 알려주시면 영업일 24시간 내에 검토 범위와 비용을 안내드립니다.</p>
 
       <div class="join-grid">
-        <div class="step-list">
-          <div class="step-item"><span class="n" aria-hidden="true">1</span><div><h3 data-i18n="join.s1t">신청</h3><p data-i18n="join.s1d">오른쪽 양식으로 회사와 제품군을 알려 주세요.</p></div></div>
-          <div class="step-item"><span class="n" aria-hidden="true">2</span><div><h3 data-i18n="join.s2t">플랜 선택·결제</h3><p data-i18n="join.s2d">단건 $49 또는 PROFESSIONAL $199/월은 바로 결제하고, 정밀 검토는 계약·견적 후 청구합니다.</p></div></div>
-          <div class="step-item"><span class="n" aria-hidden="true">3</span><div><h3 data-i18n="join.s3t">즉시 점검 시작</h3><p data-i18n="join.s3d">결제가 끝나면 자동으로 돌아와 전체 리포트가 열립니다. 단건은 같은 브라우저에서 열람할 수 있습니다.</p></div></div>
-          <div class="step-item"><span class="n" aria-hidden="true">4</span><div><h3 data-i18n="join.s4t">정밀 검토 (선택)</h3><p data-i18n="join.s4d">레이블 수정안·시설등록·FSVP·USDA 퍼밋 대행은 담당자가 일정과 범위를 정해 진행합니다.</p></div></div>
+        <div class="join-steps">
+          <div class="step-list">
+            <div class="step-item"><span class="n" aria-hidden="true">1</span><div><h3 data-i18n="join.s1t">검토 요청</h3><p data-i18n="join.s1d">아래 양식으로 제품과 요청 범위를 전달해 주세요.</p></div></div>
+            <div class="step-item"><span class="n" aria-hidden="true">2</span><div><h3 data-i18n="join.s2t">사전 검토·견적</h3><p data-i18n="join.s2d">영업일 24시간 내에 검토 범위와 비용을 안내해 드립니다.</p></div></div>
+            <div class="step-item"><span class="n" aria-hidden="true">3</span><div><h3 data-i18n="join.s3t">착수·자료 작성</h3><p data-i18n="join.s3d">레이블 수정안 디자인, 시설등록·FSVP·USDA 퍼밋 서류를 준비합니다.</p></div></div>
+            <div class="step-item"><span class="n" aria-hidden="true">4</span><div><h3 data-i18n="join.s4t">최종 납품</h3><p data-i18n="join.s4d">수정을 마친 파일과 제출 서류를 전달합니다.</p></div></div>
+          </div>
+          <p class="join-note" data-i18n="join.selfNote">$49 단건 점검 및 $199/월 Pro 플랜은 위 요금제에서 결제 즉시 바로 이용하실 수 있습니다.</p>
         </div>
 
         <form class="join-card" id="joinForm" autocomplete="on" novalidate>
-          <h3 data-i18n="join.formTitle">이용 신청·문의</h3>
+          <h3 data-i18n="join.formTitle">정밀 검토 견적 요청</h3>
           <div class="grid2">
             <label class="field">
               <span class="label" data-i18n="join.f.company">회사명</span>
@@ -1035,11 +1041,11 @@
             <input class="input" id="joinEmail" name="email" type="email" inputmode="email" autocomplete="email" data-i18n-ph="join.f.emailPh" placeholder="you@company.com" required>
           </label>
           <div class="field">
-            <label class="label" for="joinPlan" data-i18n="join.f.plan">희망 플랜</label>
+            <label class="label" for="joinPlan" data-i18n="join.f.plan">요청 유형</label>
             <div class="select-wrap">
               <select class="select" id="joinPlan" name="plan">
-                <option value="pro" data-i18n="join.plan.pro">PROFESSIONAL — $199 / 월</option>
                 <option value="expert" data-i18n="join.plan.expert">정밀 검토 — 건별 견적</option>
+                <option value="pro" data-i18n="join.plan.pro">PROFESSIONAL — $199 / 월</option>
                 <option value="single" data-i18n="join.plan.single">단건 점검 — $49</option>
                 <option value="other" data-i18n="join.plan.other">기타 문의</option>
               </select>
@@ -1047,15 +1053,15 @@
             </div>
           </div>
           <label class="field">
-            <span class="label" data-i18n="join.f.note">제품군 · 월 검토 예상 건수</span>
-            <textarea class="textarea" id="joinNote" name="notes" rows="3" data-i18n-ph="join.f.notePh" placeholder="예: 떡볶이·소스류 5종, 월 10건 예상"></textarea>
+            <span class="label" data-i18n="join.f.note">제품 · 요청 범위</span>
+            <textarea class="textarea" id="joinNote" name="notes" rows="3" data-i18n-ph="join.f.notePh" placeholder="예: 떡볶이·소스류 5종, 레이블 수정안과 FSVP 서류 대행"></textarea>
           </label>
           <div class="join-actions">
-            <button type="submit" class="cta cta-primary" id="joinSubmit" data-i18n="join.submit">신청서 보내기</button>
+            <button type="submit" class="cta cta-primary" id="joinSubmit" data-i18n="join.submit">견적 요청 보내기</button>
             <a class="join-mailto" id="joinMailto" href="mailto:info@sobanpartners.com" hidden data-i18n="join.mailto">이메일로 직접 보내기</a>
           </div>
           <p class="join-status" id="joinStatus" role="status" aria-live="polite"></p>
-          <p class="join-foot" data-i18n="join.foot">접수된 내용은 info@sobanpartners.com 으로 전달됩니다. 영업일 기준 1~2일 내에 회신드립니다.</p>
+          <p class="join-foot" data-i18n="join.foot">접수된 내용은 info@sobanpartners.com 으로 전달됩니다. 영업일 기준 24시간 내에 회신드립니다.</p>
         </form>
       </div>
     </section>
@@ -1157,13 +1163,14 @@
       "nav.checker": "라벨 점검기",
       "nav.tariff": "관세 계산기",
       "nav.plans": "이용 방법",
+      "nav.quote": "정밀 검토 문의",
       "nav.qna": "Q&A",
       "nav.homeAria": "소반 파트너스 홈",
       "hero.badge": "FDA · USDA 레이블 & 수입규정 검토",
       "hero.title": "레이블부터 퍼밋까지, <em>근거와 함께</em> 한 번에 검토",
       "hero.lead": "제품 정보와 레이블 사진을 넣으면 FDA 레이블 규정, 알레르겐, 색소·첨가물, USDA 관할과 퍼밋, 시설등록·FSVP, 주(州) 규제까지 점검합니다. 모든 판정에 근거 조항과 원문 링크가 붙습니다.",
       "hero.cta1": "무료 사전 점검하기",
-      "hero.cta2": "이용 신청하기",
+      "hero.cta2": "정밀 검토 문의",
       "hero.meta1": "21 CFR · FD&C Act · eCFR 원문 링크",
       "hero.meta2": "한국어 · English · 中文 · 日本語",
       "hero.meta3": "모든 판정에 근거 조항 표시",
@@ -1243,39 +1250,40 @@
       "plan3.c2": "시설등록·FSVP 서류 준비",
       "plan3.c3": "FCE/SID · USDA 퍼밋 대행",
       "plan3.c4": "제품별 1:1 검토 미팅",
-      "plan3.cta": "견적 요청하기",
+      "plan3.cta": "정밀 검토 견적 요청",
       "plans.note": "플랜별 세부 범위와 비용은 계약서에서 확정합니다. 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다. 최종 책임은 수입자와 제조사에 있습니다.",
-      "join.eyebrow": "이용 신청 · Join",
-      "join.title": "신청부터 이용까지, 필요하면 사흘이면 충분합니다",
-      "join.lead": "셀프 서비스는 결제 즉시 시작하고, 정밀 검토·계약 결제는 아래 양식으로 신청해 주세요.",
-      "join.s1t": "신청",
-      "join.s1d": "오른쪽 양식으로 회사와 제품군을 알려 주세요.",
-      "join.s2t": "플랜 선택·결제",
-      "join.s2d": "단건 $49 또는 PROFESSIONAL $199/월은 바로 결제하고, 정밀 검토는 계약·견적 후 청구합니다.",
-      "join.s3t": "즉시 점검 시작",
-      "join.s3d": "결제가 끝나면 자동으로 돌아와 전체 리포트가 열립니다. 단건은 같은 브라우저에서 열람할 수 있습니다.",
-      "join.s4t": "정밀 검토 (선택)",
-      "join.s4d": "레이블 수정안·시설등록·FSVP·USDA 퍼밋 대행은 담당자가 일정과 범위를 정해 진행합니다.",
-      "join.formTitle": "이용 신청·문의",
+      "join.eyebrow": "정밀 검토 · 맞춤 견적",
+      "join.title": "레이블 수정·퍼밋 대행, 건별 견적을 요청하세요",
+      "join.lead": "규제 전문가가 제품별로 레이블과 서류를 직접 손보는 정밀 검토 전용 창구입니다. 아래 양식으로 제품과 요청 범위를 알려주시면 영업일 24시간 내에 검토 범위와 비용을 안내드립니다.",
+      "join.s1t": "검토 요청",
+      "join.s1d": "아래 양식으로 제품과 요청 범위를 전달해 주세요.",
+      "join.s2t": "사전 검토·견적",
+      "join.s2d": "영업일 24시간 내에 검토 범위와 비용을 안내해 드립니다.",
+      "join.s3t": "착수·자료 작성",
+      "join.s3d": "레이블 수정안 디자인, 시설등록·FSVP·USDA 퍼밋 서류를 준비합니다.",
+      "join.s4t": "최종 납품",
+      "join.s4d": "수정을 마친 파일과 제출 서류를 전달합니다.",
+      "join.selfNote": "$49 단건 점검 및 $199/월 Pro 플랜은 위 요금제에서 결제 즉시 바로 이용하실 수 있습니다.",
+      "join.formTitle": "정밀 검토 견적 요청",
       "join.f.company": "회사명",
       "join.f.companyPh": "예: 한미식품",
       "join.f.name": "담당자 성함",
       "join.f.namePh": "예: 김태완",
       "join.f.email": "이메일",
       "join.f.emailPh": "you@company.com",
-      "join.f.plan": "희망 플랜",
+      "join.f.plan": "요청 유형",
       "join.plan.pro": "PROFESSIONAL — $199 / 월",
       "join.plan.expert": "정밀 검토 — 건별 견적",
       "join.plan.single": "단건 점검 — $49",
       "join.plan.other": "기타 문의",
-      "join.f.note": "제품군 · 월 검토 예상 건수",
-      "join.f.notePh": "예: 떡볶이·소스류 5종, 월 10건 예상",
-      "join.submit": "신청서 보내기",
-      "join.foot": "접수된 내용은 info@sobanpartners.com 으로 전달됩니다. 영업일 기준 1~2일 내에 회신드립니다.",
+      "join.f.note": "제품 · 요청 범위",
+      "join.f.notePh": "예: 떡볶이·소스류 5종, 레이블 수정안과 FSVP 서류 대행",
+      "join.submit": "견적 요청 보내기",
+      "join.foot": "접수된 내용은 info@sobanpartners.com 으로 전달됩니다. 영업일 기준 24시간 내에 회신드립니다.",
       "join.mailto": "이메일로 직접 보내기",
       "join.errNeed": "회사명·성함·이메일을 정확히 입력해 주세요.",
-      "join.sending": "신청서를 보내는 중…",
-      "join.ok": "신청이 접수되었습니다. 영업일 기준 1~2일 내에 회신드립니다.",
+      "join.sending": "견적 요청을 보내는 중…",
+      "join.ok": "견적 요청이 접수되었습니다. 영업일 기준 24시간 내에 회신드립니다.",
       "join.mail": "이메일 앱이 열립니다. 열리지 않으면 info@sobanpartners.com 으로 보내 주세요.",
       "join.fail": "자동 전송에 실패했습니다. 아래 ‘이메일로 직접 보내기’ 링크를 눌러 보내 주세요.",
       "site.footDisc": "소반 파트너스의 앱 결과와 검토 의견은 일반 정보 및 예비 의견이며, 법률 자문이나 FDA·USDA 승인, 규정 준수 보증을 대신하지 않습니다.",
@@ -1522,13 +1530,14 @@
       "nav.checker": "Label Check",
       "nav.tariff": "Duty Calculator",
       "nav.plans": "Plans",
+      "nav.quote": "Request quote",
       "nav.qna": "Q&A",
       "nav.homeAria": "Soban Partners home",
       "hero.badge": "FDA · USDA label & import compliance review",
       "hero.title": "From label to permit, reviewed <em>with the evidence</em>",
       "hero.lead": "Enter product data and label photos to check FDA labeling, allergens, colors and additives, USDA jurisdiction and permits, facility registration and FSVP, and state laws. Every finding carries its legal basis and a primary-source link.",
       "hero.cta1": "Run a free pre-check",
-      "hero.cta2": "Request access",
+      "hero.cta2": "Request a quote",
       "hero.meta1": "21 CFR · FD&C Act · eCFR source links",
       "hero.meta2": "4 languages: EN · KO · JA · ZH",
       "hero.meta3": "A legal basis on every finding",
@@ -1608,39 +1617,40 @@
       "plan3.c2": "Facility registration and FSVP files",
       "plan3.c3": "FCE/SID · USDA permit applications",
       "plan3.c4": "1:1 review meeting per product",
-      "plan3.cta": "Request a quote",
+      "plan3.cta": "Request an expert review quote",
       "plans.note": "Plan scope and fees are set in the contract. App results and review comments are general information and preliminary opinions, not legal advice, FDA or USDA approval, or a guarantee of compliance; importers and manufacturers remain responsible.",
-      "join.eyebrow": "Join",
-      "join.title": "From request to access in about three days",
-      "join.lead": "Self-service starts right after payment; for expert review and invoiced plans, use the form below.",
-      "join.s1t": "Request",
-      "join.s1d": "Tell us your company and product range in the form.",
-      "join.s2t": "Choose a plan & pay",
-      "join.s2d": "Single check $49 and PROFESSIONAL $199/mo are paid online; expert review is quoted and invoiced first.",
-      "join.s3t": "Start checking",
-      "join.s3d": "After payment you return automatically with the full report unlocked. Single checks stay open in the same browser.",
-      "join.s4t": "Expert review (optional)",
-      "join.s4d": "We agree scope and schedule, then handle label artwork, registration, FSVP and USDA permit filings.",
-      "join.formTitle": "Request access / ask a question",
+      "join.eyebrow": "Expert Review · Custom Quote",
+      "join.title": "Label fixes and permit filings — request a per-project quote",
+      "join.lead": "This form is for expert review: a regulatory specialist reworks your label and filings by hand, product by product. Tell us the product and the scope you need below, and we will send the review scope and fee within one business day.",
+      "join.s1t": "Request a review",
+      "join.s1d": "Tell us the product and scope of work in the form below.",
+      "join.s2t": "Pre-review & quote",
+      "join.s2d": "Within one business day we confirm the review scope and the fee.",
+      "join.s3t": "Work begins",
+      "join.s3d": "We design the corrected label and prepare the facility registration, FSVP and USDA permit documents.",
+      "join.s4t": "Final delivery",
+      "join.s4d": "You receive the finished label files and the filing documents.",
+      "join.selfNote": "The $49 single check and the $199/month Pro plan start right after payment in the plans above.",
+      "join.formTitle": "Request an expert review quote",
       "join.f.company": "Company",
       "join.f.companyPh": "e.g. Hanmi Foods",
       "join.f.name": "Contact name",
       "join.f.namePh": "e.g. Ted Kim",
       "join.f.email": "Email",
       "join.f.emailPh": "you@company.com",
-      "join.f.plan": "Plan",
+      "join.f.plan": "Request type",
       "join.plan.pro": "PROFESSIONAL — $199 / month",
       "join.plan.expert": "Expert review — per quote",
       "join.plan.single": "Single check — $49",
       "join.plan.other": "Other question",
-      "join.f.note": "Product range · expected reviews per month",
-      "join.f.notePh": "e.g. tteokbokki and sauces, 5 products, about 10 reviews a month",
-      "join.submit": "Send request",
-      "join.foot": "Your request goes to info@sobanpartners.com. We reply within 1–2 business days.",
+      "join.f.note": "Product · scope of request",
+      "join.f.notePh": "e.g. 5 tteokbokki and sauce products, label artwork and FSVP filing",
+      "join.submit": "Send quote request",
+      "join.foot": "Your request goes to info@sobanpartners.com. We reply within one business day.",
       "join.mailto": "Send by email instead",
       "join.errNeed": "Please enter a valid company, name and email.",
-      "join.sending": "Sending your request…",
-      "join.ok": "Request received. We reply within 1–2 business days.",
+      "join.sending": "Sending your quote request…",
+      "join.ok": "Quote request received. We reply within one business day.",
       "join.mail": "Your email app will open. If it does not, send your request to info@sobanpartners.com.",
       "join.fail": "Automatic sending failed. Please use the “Send by email instead” link below.",
       "site.footDisc": "Soban Partners app results and review comments are general information and preliminary opinions, not legal advice, FDA or USDA approval, or a guarantee of compliance.",
@@ -1887,13 +1897,14 @@
       "nav.checker": "ラベル点検",
       "nav.tariff": "関税計算",
       "nav.plans": "利用方法",
+      "nav.quote": "個別見積",
       "nav.qna": "Q&A",
       "nav.homeAria": "Soban Partners ホーム",
       "hero.badge": "FDA · USDA ラベル・輸入規制レビュー",
       "hero.title": "ラベルから許可まで、<em>根拠付き</em>でまとめて審査",
       "hero.lead": "製品情報とラベル写真を入力すると、FDAの表示規定、アレルゲン、着色料・添加物、USDAの管轄と許可、施設登録・FSVP、州法まで確認します。すべての指摘に法的根拠と原典リンクが付きます。",
       "hero.cta1": "無料の事前チェック",
-      "hero.cta2": "利用を申し込む",
+      "hero.cta2": "個別見積のご相談",
       "hero.meta1": "21 CFR · FD&C Act · eCFR 原典リンク",
       "hero.meta2": "4言語対応: JA · EN · KO · ZH",
       "hero.meta3": "すべての指摘に根拠条項を表示",
@@ -1973,39 +1984,40 @@
       "plan3.c2": "施設登録・FSVP書類の準備",
       "plan3.c3": "FCE/SID · USDA許可申請",
       "plan3.c4": "製品ごとの1:1レビュー面談",
-      "plan3.cta": "見積を依頼する",
+      "plan3.cta": "個別見積を依頼する",
       "plans.note": "プランの範囲と費用は契約で定めます。アプリの結果とレビューは一般情報・予備的意見であり、法的助言、FDA・USDAの承認、適合の保証ではありません。責任は輸入者と製造者にあります。",
-      "join.eyebrow": "利用申込 · Join",
-      "join.title": "申込から利用開始まで、必要なら約3日",
-      "join.lead": "セルフサービスは決済後すぐに始められます。専門家レビューや請求書払いは下のフォームからお申し込みください。",
-      "join.s1t": "申込",
-      "join.s1d": "右のフォームから会社と製品の範囲をお知らせください。",
-      "join.s2t": "プラン選択・お支払い",
-      "join.s2d": "単品 $49 と PROFESSIONAL $199/月 はオンライン決済、専門家レビューは見積・契約後に請求します。",
-      "join.s3t": "すぐに点検開始",
-      "join.s3d": "決済後に自動で戻り、全レポートのロックが解除されます。単品は同じブラウザで閲覧できます。",
-      "join.s4t": "専門家レビュー（任意）",
-      "join.s4d": "ラベルの修正案、施設登録、FSVP、USDA許可申請は、担当者が範囲と日程を決めて進めます。",
-      "join.formTitle": "利用申込・お問い合わせ",
+      "join.eyebrow": "専門家レビュー · 個別見積",
+      "join.title": "ラベル修正・許可申請の代行は、案件ごとのお見積りをご依頼ください",
+      "join.lead": "規制の専門家が製品ごとにラベルと書類を直接仕上げる、専門家レビュー専用の窓口です。下のフォームで製品とご依頼範囲をお知らせいただければ、営業日24時間以内に確認範囲と費用をご案内します。",
+      "join.s1t": "レビュー依頼",
+      "join.s1d": "下のフォームから製品とご依頼範囲をお知らせください。",
+      "join.s2t": "事前確認・お見積り",
+      "join.s2d": "営業日24時間以内に確認範囲と費用をご案内します。",
+      "join.s3t": "着手・資料作成",
+      "join.s3d": "修正済みラベルのデザイン、施設登録・FSVP・USDA許可の書類を準備します。",
+      "join.s4t": "最終納品",
+      "join.s4d": "修正を終えたファイルと提出書類をお渡しします。",
+      "join.selfNote": "単品チェック $49 と PROFESSIONAL $199/月 は、上のプランから決済後すぐにご利用いただけます。",
+      "join.formTitle": "専門家レビューのお見積り依頼",
       "join.f.company": "会社名",
       "join.f.companyPh": "例：ハンミ食品",
       "join.f.name": "ご担当者名",
       "join.f.namePh": "例：キム・テワン",
       "join.f.email": "メールアドレス",
       "join.f.emailPh": "you@company.com",
-      "join.f.plan": "希望プラン",
+      "join.f.plan": "ご依頼の種類",
       "join.plan.pro": "PROFESSIONAL — $199 / 月",
       "join.plan.expert": "専門家レビュー — 個別見積",
       "join.plan.single": "単品チェック — $49",
       "join.plan.other": "その他のご相談",
-      "join.f.note": "製品の範囲・月間の想定レビュー件数",
-      "join.f.notePh": "例：トッポッキ・ソース類5品、月10件見込み",
-      "join.submit": "申込を送信",
-      "join.foot": "送信内容は info@sobanpartners.com に届きます。営業日1〜2日以内にご返信します。",
+      "join.f.note": "製品・ご依頼範囲",
+      "join.f.notePh": "例：トッポッキ・ソース類5品、ラベル修正案とFSVP書類の代行",
+      "join.submit": "見積りを依頼する",
+      "join.foot": "送信内容は info@sobanpartners.com に届きます。営業日24時間以内にご返信します。",
       "join.mailto": "メールで直接送る",
       "join.errNeed": "会社名・お名前・メールアドレスを正しく入力してください。",
-      "join.sending": "送信しています…",
-      "join.ok": "申込を受け付けました。営業日1〜2日以内にご返信します。",
+      "join.sending": "見積り依頼を送信しています…",
+      "join.ok": "見積り依頼を受け付けました。営業日24時間以内にご返信します。",
       "join.mail": "メールアプリが開きます。開かない場合は info@sobanpartners.com までお送りください。",
       "join.fail": "自動送信に失敗しました。下の「メールで直接送る」リンクからお送りください。",
       "site.footDisc": "Soban Partners のアプリ結果とレビューは一般情報・予備的意見であり、法的助言、FDA・USDAの承認、適合の保証ではありません。",
@@ -2252,13 +2264,14 @@
       "nav.checker": "标签检查",
       "nav.tariff": "关税计算",
       "nav.plans": "使用方案",
+      "nav.quote": "专家报价",
       "nav.qna": "Q&A",
       "nav.homeAria": "Soban Partners 首页",
       "hero.badge": "FDA · USDA 标签与进口法规审核",
       "hero.title": "从标签到许可，<em>附依据</em>一次审核",
       "hero.lead": "输入产品信息和标签照片，即可检查FDA标签规定、过敏原、色素与添加剂、USDA管辖与许可、设施注册与FSVP以及各州法规。每项结果都附有法律依据和原始资料链接。",
       "hero.cta1": "免费预检",
-      "hero.cta2": "申请使用",
+      "hero.cta2": "咨询专家报价",
       "hero.meta1": "21 CFR · FD&C Act · eCFR 原文链接",
       "hero.meta2": "支持4种语言: ZH · EN · KO · JA",
       "hero.meta3": "每项结果都注明依据条款",
@@ -2338,39 +2351,40 @@
       "plan3.c2": "设施注册与FSVP文件",
       "plan3.c3": "FCE/SID · USDA许可申请",
       "plan3.c4": "按产品的一对一审核会议",
-      "plan3.cta": "索取报价",
+      "plan3.cta": "索取专家报价",
       "plans.note": "方案范围和费用以合同为准。工具结果和审核意见为一般信息和初步意见，不构成法律意见、FDA或USDA批准或合规保证；责任仍在进口商和制造商。",
-      "join.eyebrow": "申请使用 · Join",
-      "join.title": "从申请到开通，必要时约三天",
-      "join.lead": "自助服务付款后即可开始；专家审核与合同结算请通过下方表单申请。",
-      "join.s1t": "申请",
-      "join.s1d": "请在右侧表单中告知公司和产品范围。",
-      "join.s2t": "选择方案并付款",
-      "join.s2d": "单次 $49 和 PROFESSIONAL $199/月 可直接在线支付；专家审核先报价签约后开票。",
-      "join.s3t": "立即开始检查",
-      "join.s3d": "付款后自动返回并解锁完整报告。单次检查可在同一浏览器查看。",
-      "join.s4t": "专家审核（可选）",
-      "join.s4d": "标签修改稿、设施注册、FSVP、USDA许可代办由负责人确定范围与日程后推进。",
-      "join.formTitle": "申请使用 / 咨询",
+      "join.eyebrow": "专家审核 · 定制报价",
+      "join.title": "标签修改·许可代办，请申请逐案报价",
+      "join.lead": "这里是专家审核专用入口，由法规专家按产品亲自修改标签并准备文件。请在下方表单中填写产品和委托范围，我们会在1个工作日内告知审核范围与费用。",
+      "join.s1t": "提交审核请求",
+      "join.s1d": "请在下方表单中告知产品和委托范围。",
+      "join.s2t": "预审与报价",
+      "join.s2d": "1个工作日内告知审核范围与费用。",
+      "join.s3t": "启动与资料制作",
+      "join.s3d": "设计修改后的标签，准备设施注册、FSVP及USDA许可文件。",
+      "join.s4t": "最终交付",
+      "join.s4d": "交付修改完成的文件及提交材料。",
+      "join.selfNote": "$49 单次检查和 $199/月 Pro 方案，可在上方方案中付款后立即使用。",
+      "join.formTitle": "专家审核报价申请",
       "join.f.company": "公司名称",
       "join.f.companyPh": "例：韩美食品",
       "join.f.name": "联系人",
       "join.f.namePh": "例：金泰完",
       "join.f.email": "电子邮件",
       "join.f.emailPh": "you@company.com",
-      "join.f.plan": "希望方案",
+      "join.f.plan": "委托类型",
       "join.plan.pro": "PROFESSIONAL — $199 / 月",
-      "join.plan.expert": "专家审核 — 另行报价",
+      "join.plan.expert": "专家审核 — 逐案报价",
       "join.plan.single": "单次检查 — $49",
       "join.plan.other": "其他咨询",
-      "join.f.note": "产品范围 · 每月预计检查数量",
-      "join.f.notePh": "例：炒年糕·酱料类5款，每月约10件",
-      "join.submit": "发送申请",
-      "join.foot": "提交内容将发送至 info@sobanpartners.com，我们会在1~2个工作日内回复。",
+      "join.f.note": "产品 · 委托范围",
+      "join.f.notePh": "例：炒年糕·酱料类5款，标签修改稿与FSVP文件代办",
+      "join.submit": "发送报价请求",
+      "join.foot": "提交内容将发送至 info@sobanpartners.com，我们会在1个工作日内回复。",
       "join.mailto": "改用邮件直接发送",
       "join.errNeed": "请正确填写公司名称、联系人和电子邮件。",
-      "join.sending": "正在发送…",
-      "join.ok": "申请已收到。我们会在1~2个工作日内回复。",
+      "join.sending": "正在发送报价请求…",
+      "join.ok": "报价请求已收到。我们会在1个工作日内回复。",
       "join.mail": "将打开邮件应用。若未打开，请发送至 info@sobanpartners.com。",
       "join.fail": "自动发送失败。请点击下方“改用邮件直接发送”链接发送。",
       "site.footDisc": "Soban Partners 的工具结果和审核意见为一般信息和初步意见，不构成法律意见、FDA或USDA批准或合规保证。",
@@ -5911,7 +5925,7 @@
       notes: notes
     };
     var subject = '[Soban Partners] ' + planLabel + ' — ' + company;
-    var body = 'Company: ' + company + '\nContact: ' + name + '\nEmail: ' + email + '\nPlan: ' + planLabel + '\nProducts / volume: ' + notes;
+    var body = 'Company: ' + company + '\nContact: ' + name + '\nEmail: ' + email + '\nPlan: ' + planLabel + '\nProducts / scope: ' + notes;
     var mail = 'mailto:info@sobanpartners.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     var link = el('joinMailto');
     if (link){ link.href = mail; link.hidden = false; }
