@@ -61,6 +61,7 @@
   .admin-toggle input:checked + .switch{background:var(--key)}
   .admin-toggle input:checked + .switch::after{transform:translateX(18px); background:var(--on-key)}
   .admin-toggle input:focus-visible + .switch{outline:2px solid var(--key); outline-offset:2px}
+  .admin-toggle[hidden], #openSettings[hidden]{display:none!important}
   .icon-btn{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--fill); color:var(--text); transition:transform .12s ease-out}
   .icon-btn:active{transform:scale(.94)}
   .lang-wrap{position:relative; flex:0 0 auto}
@@ -339,12 +340,12 @@
           </select>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
         </div>
-        <label class="admin-toggle" data-i18n-title="adminTitle" title="판매자 미리보기: 결제 잠금 없이 전체 리포트를 봅니다">
+        <label class="admin-toggle" id="adminToggleWrap" hidden data-i18n-title="adminTitle" title="판매자 미리보기: 결제 잠금 없이 전체 리포트를 봅니다">
           <span class="admin-label" data-i18n="adminLabel">판매자 미리보기</span>
           <input type="checkbox" id="adminToggle" role="switch" data-i18n-aria="adminAria" aria-label="판매자 미리보기 잠금해제">
           <span class="switch" aria-hidden="true"></span>
         </label>
-        <button type="button" class="icon-btn" id="openSettings" data-i18n-aria="settingsAria" aria-label="결제·웹훅 설정">
+        <button type="button" class="icon-btn" id="openSettings" hidden data-i18n-aria="settingsAria" aria-label="결제·웹훅 설정">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.02a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.02a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
@@ -3442,6 +3443,10 @@
     includeExtras: false
   };
 
+  /* Seller-only UI (seller preview toggle + settings button) is hidden on the
+     public website. It is shown only inside the Pickle mini-app or via ?soban_owner=1. */
+  var OWNER_MODE = false;
+
   function el(id){ return document.getElementById(id); }
 
   /* ============================================================
@@ -4508,6 +4513,7 @@
   function validUrl(v){ return !v || /^https?:\/\/\S+$/i.test(v); }
 
   function openSettings(){
+    if (!OWNER_MODE) return;
     el('setStripe49').value = state.settings.stripe49 || '';
     el('setStripe199').value = state.settings.stripe199 || '';
     el('setWebhook').value = state.settings.webhook || '';
@@ -4650,10 +4656,46 @@
   /* ============================================================
      Init
      ============================================================ */
+  function isPickleMiniApp(){
+    try{
+      if (window.Pickle) return true;
+      var proto = String(location.protocol || '').toLowerCase();
+      if (proto === 'pickle:') return true;
+      var host = String(location.hostname || '').toLowerCase();
+      if (host === 'pickle' || host.indexOf('pickle.') === 0 || /\.pickle$/.test(host) || host.indexOf('pickle-') === 0) return true;
+      if (String(location.href || '').toLowerCase().indexOf('pickle://') === 0) return true;
+    }catch(e){}
+    return false;
+  }
+
+  function isOwnerMode(){
+    try{
+      var q = new URLSearchParams(location.search);
+      if (q.get('soban_owner') === '1') return true;
+    }catch(e){}
+    return isPickleMiniApp();
+  }
+
+  function applyOwnerUi(){
+    var show = !!OWNER_MODE;
+    var label = el('adminToggleWrap') || document.querySelector('label.admin-toggle');
+    if (label) label.hidden = !show;
+    var btn = el('openSettings');
+    if (btn) btn.hidden = !show;
+    if (!show){
+      state.admin = false;
+      lsRemove('soban_admin');
+      var cb = el('adminToggle');
+      if (cb) cb.checked = false;
+      closeSettings();
+    }
+  }
+
   function applyQueryParams(){
     try{
       var q = new URLSearchParams(location.search);
-      if (q.get('admin') === '1') lsSet('soban_admin', '1');
+      /* ?admin=1 is honored only for the owner; public visitors cannot unlock with it. */
+      if (OWNER_MODE && q.get('admin') === '1') lsSet('soban_admin', '1');
       if (q.get('demo') === '1'){ lsRemove('soban_admin'); lsRemove('soban_unlocked'); }
       if (q.get('unlocked') === '1' || q.get('paid') === '1'){
         var plan = q.get('plan') === '199' ? '199' : '49';
@@ -4665,7 +4707,8 @@
   }
 
   function loadState(){
-    state.admin = lsGet('soban_admin') === '1';
+    /* Public web visitors always start locked: seller preview is ignored outside owner mode. */
+    state.admin = OWNER_MODE && lsGet('soban_admin') === '1';
     state.unlocked = lsGet('soban_unlocked') || '';
     state.includeExtras = lsGet('soban_nf_extras') === '1';
     var sl = lsGet('soban_lang');
@@ -4765,6 +4808,7 @@
     });
 
     el('adminToggle').addEventListener('change', function(){
+      if (!OWNER_MODE){ this.checked = false; state.admin = false; renderResult(); return; }
       state.admin = !!this.checked;
       lsSet('soban_admin', state.admin ? '1' : '0');
       renderResult();
@@ -4809,11 +4853,13 @@
   }
 
   function init(){
+    OWNER_MODE = isOwnerMode();
     applyQueryParams();
     loadState();
     LANG = state.lang || 'ko';
     applyI18n();
     bindEvents();
+    applyOwnerUi();
     el('adminToggle').checked = state.admin;
     el('langSelect').value = LANG;
 

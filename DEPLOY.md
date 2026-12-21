@@ -53,7 +53,8 @@ npx vercel --prod        # Framework: Other, Build command: 없음, Output: .
 
 ### 배포 후 확인
 - 휴대폰·PC 브라우저에서 주소를 열어 샘플 3종, 잠금 카드, 인쇄(PDF 저장)가 동작하는지 확인하세요.
-- 판매자 데모용 링크는 주소 끝에 `?admin=1`을 붙이면 열 때마다 판매자 미리보기(전체 공개)로 열립니다. (예: `https://check.sobanpartners.com/?admin=1`)
+- 일반 방문자에게는 **판매자 미리보기** 토글과 ⚙️ 설정 버튼이 보이지 않습니다. 저장된 `soban_admin` 값이나 `?admin=1` 파라미터만으로는 공개 사이트에서 잠금이 해제되지 않습니다.
+- 판매자(태완님)용 링크는 주소 끝에 `?soban_owner=1`을 붙이면 판매자 토글과 설정 버튼이 표시됩니다. (예: `https://sobanpartners.com/?soban_owner=1`, Pickle 미니앱에서는 자동 표시) 토글을 켜면 판매자 미리보기(전체 공개)가 열립니다.
 - 초기화가 필요하면 `?demo=1`로 열면 판매자 모드·결제 잠금이 모두 해제됩니다.
 
 ---
@@ -143,7 +144,7 @@ npx vercel --prod        # Framework: Other, Build command: 없음, Output: .
 | `soban_form` | 마지막으로 입력/점검한 제품 정보 |
 | `soban_lang` | 선택한 언어 (`ko` / `en` / `ja` / `zh`, 기본값 `ko`) |
 
-URL 파라미터: `?admin=1` 판매자 미리보기 강제, `?unlocked=1&plan=49` 결제 완료 후 잠금 해제, `?demo=1` 판매자 모드·결제 잠금 초기화, `?lang=ko|en|ja|zh` 언어 지정(해외 고객에게 언어별 링크를 바로 공유).
+URL 파라미터: `?soban_owner=1` 판매자 전용 UI(판매자 미리보기 토글·설정 버튼) 표시, `?unlocked=1&plan=49` 결제 완료 후 잠금 해제, `?demo=1` 판매자 모드·결제 잠금 초기화, `?lang=ko|en|ja|zh` 언어 지정(해외 고객에게 언어별 링크를 바로 공유). `?admin=1`은 `?soban_owner=1` 또는 Pickle 미니앱 환경에서만 판매자 미리보기를 켭니다.
 
 ---
 
