@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: http://sobanpartners.com/sitemap.xml
+Disallow: /
